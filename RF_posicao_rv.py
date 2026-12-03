@@ -288,6 +288,14 @@ def zerar():
     time.sleep(0.2)
     print("Pose reposta.")
 
+def set_new_pose(pose):
+    global _fase_atual
+    _check()
+    _robot.set_pose(pose[0], pose[1], pose[2])
+    _fase_atual = "INICIAL"
+    time.sleep(0.2)
+    print("Pose reposta.")
+
 
 def parar():
     _check()

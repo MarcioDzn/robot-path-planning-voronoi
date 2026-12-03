@@ -1,6 +1,6 @@
 import math
 import time
-from typing import Callable, Optional, Tuple
+import threading
 
 import cv2
 import numpy as np
@@ -31,12 +31,12 @@ IMAGEM_PROCESSAMENTO = "novo/image2.png"
 LADO_QUADRADO_M = 2.35 / 100
 ORIGEM_PIXELS = (600, 400)
 INICIO_M = (-30.0 / 100, 23.0 / 100)
-OBJETIVO_M = (-0.7,-0.1) #(-55.0 / 100, 0.0 / 100)
+OBJETIVO_M = (0.7,-0.1) #(-55.0 / 100, 0.0 / 100)
 RAIO_ROBO_M = 12.5 / 100
 
 ENVIAR_PARA_ROBO = True
 PORTA_SERIAL = "/dev/ttyUSB0"
-BAUD_RATE = 57600
+BAUD_RATE = 115200
 K_L = 0.75
 K_THETA = 1.75
 V_LIN_MAX = 0.722
@@ -75,7 +75,7 @@ def formatar_waypoints(caminho_m):
             th = waypoints_formatados[-1][2] if waypoints_formatados else 0.0
 
         # robô não precisa saber da orientação
-        waypoints_formatados.append((float(x), float(y), 0))
+        waypoints_formatados.append((float(x), float(y)))
     
     return waypoints_formatados
 
@@ -120,21 +120,13 @@ def controle_referencia_variavel_posicao(
 
 
 def enviar_missao_robo(
-    waypoints_formatados,
-    enviar,
-    pose,
-    k_l=K_L,
-    k_theta=K_THETA,
-    v_lin_max=V_LIN_MAX,
-    v_ang_max=V_ANG_MAX,
-    tol=TOL_POSICAO_M,
-    periodo_s=PERIODO_CONTROLE_S,
-    timeout_s=TIMEOUT_MISSAO_S,
+    ponto_robo,
+    waypoints_formatados
 ):
     """Lê a pose e chama run_mission com velocidade linear e angular."""
-    if not enviar:
-        print("\n[Modo Simulação] Envio para o robô desativado (ENVIAR_PARA_ROBO = False).")
-        return
+    # if not enviar:
+    #     print("\n[Modo Simulação] Envio para o robô desativado (ENVIAR_PARA_ROBO = False).")
+    #     return
 
     # if not waypoints_formatados:
     #     print("Missão não enviada: nenhum waypoint válido.")
@@ -143,32 +135,32 @@ def enviar_missao_robo(
     #     raise RuntimeError(
     #         "Configure OBTER_POSE_ROBO antes de enviar a missão."
     #     )
-    if (
-        k_l < 0
-        or k_theta < 0
-        or v_lin_max <= 0
-        or v_ang_max <= 0
-        or tol <= 0
-        or periodo_s <= 0
-        or timeout_s <= 0
-    ):
-        raise ValueError("Ganhos não podem ser negativos; limites, tolerância e tempos devem ser positivos.")
-    if not all(
-        math.isfinite(valor)
-        for valor in (k_l, k_theta, v_lin_max, v_ang_max, tol, periodo_s, timeout_s)
-    ):
-        raise ValueError("Parâmetros do controlador e do loop devem ser valores finitos.")
+    # if (
+    #     k_l < 0
+    #     or k_theta < 0
+    #     or v_lin_max <= 0
+    #     or v_ang_max <= 0
+    #     or tol <= 0
+    #     or periodo_s <= 0
+    #     or timeout_s <= 0
+    # ):
+    #     raise ValueError("Ganhos não podem ser negativos; limites, tolerância e tempos devem ser positivos.")
+    # if not all(
+    #     math.isfinite(valor)
+    #     for valor in (k_l, k_theta, v_lin_max, v_ang_max, tol, periodo_s, timeout_s)
+    # ):
+    #     raise ValueError("Parâmetros do controlador e do loop devem ser valores finitos.")
 
 
     #inicio = time.monotonic()
 
     rv.iniciar(PORTA_SERIAL, BAUD_RATE)
 
-    rv.zerar()
+    rv.set_new_pose(ponto_robo)
     rv.estado()
 
-    waypoints_formatados = [(0.1, 0, 0),(0.2, 0.1, 0)]
-    rv.executar_trajetoria(waypoints_formatados, timeout_por_ponto=20.0)
+    # waypoints_formatados = [(0.1, 0, 0),(0.2, 0.1, 0)]
+    rv.executar_trajetoria(waypoints_formatados, timeout_por_ponto=30.0)
 
     # run_mission(ser, rx_q, waypoints_formatados)
 
@@ -395,11 +387,15 @@ def processar_frame(frame_bruto, calibracao):
     # print(waypoints_formatados)
     tecla = cv2.waitKey(1) & 0xFF
     if tecla in (ord("s"), ord("S")):
-        enviar_missao_robo(
-            waypoints_formatados,
-            ENVIAR_PARA_ROBO,
-            pose=(x_red_m, y_red_m, 0.0),
-        )
+
+        t = threading.Thread(target=enviar_missao_robo, args=([x_red_m, y_red_m, 0], waypoints_formatados))
+        t.start()
+        t.join()
+
+        # enviar_missao_robo(
+        #     [x_red_m, y_red_m, 0],
+        #     waypoints_formatados
+        # )
 
     elif tecla in (ord('t'), ord('T')):
         ser = connect(PORTA_SERIAL, BAUD_RATE)
@@ -496,3 +492,6 @@ def main():
 
 if __name__ == "__main__":
     main()
+    #wp = [(0.2, 0, 0),(0.2, 0.2, 0), (0.3, 0.1, 0)]
+    #wp = [(0.2, 0, 0), (0.3, 0, 0), (0.4, 0, 0)]
+    #enviar_missao_robo(wp)

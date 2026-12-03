@@ -6,7 +6,7 @@ import heapq
 
 
 PASSO_AMOSTRA = 10        # distância (px) entre sites ao longo do contorno
-FATOR_ARCO = 2.0
+FATOR_ARCO = 1.7
 
 
 def construir_obstaculos_dilatados(mascara_obstaculos, mascara_arena, raio_px):
