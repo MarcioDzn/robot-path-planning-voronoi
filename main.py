@@ -44,7 +44,7 @@ TOL_POSICAO_M = 0.02
 PERIODO_CONTROLE_S = 0.005
 TIMEOUT_MISSAO_S = 120.0
 
-def simplificar_caminho(caminho_px, max_pontos=25):
+def simplificar_caminho(caminho_px, max_pontos=10):
 
     if len(caminho_px) <= max_pontos:
         return caminho_px
@@ -281,7 +281,7 @@ def aguardar_calibracao(video):
             return None
 
 
-def processar_frame(frame_bruto, calibracao):
+def processar_frame(frame_bruto, calibracao, tecla):
     frame = adicionar_borda_preta(frame_bruto)
     if frame is None:
         raise FileNotFoundError("Não foi possível abrir a imagem de processamento")
@@ -329,7 +329,7 @@ def processar_frame(frame_bruto, calibracao):
         caminho_m = np.empty((0, 2))
         waypoints_formatados = []
     else:
-        caminho_px = simplificar_caminho(np.array(caminho_px), max_pontos=25)
+        caminho_px = simplificar_caminho(np.array(caminho_px), max_pontos=15)
         
         caminho_m = np.array(
             [calibracao.pixel_para_m(x, y, ORIGEM_PIXELS) for x, y in caminho_px],
@@ -381,9 +381,13 @@ def processar_frame(frame_bruto, calibracao):
     tecla = cv2.waitKey(1) & 0xFF
     if tecla in (ord("s"), ord("S")):
 
-        t = threading.Thread(target=enviar_missao_robo, args=([x_red_m, y_red_m, 0], waypoints_formatados))
+        t = threading.Thread(
+            target=enviar_missao_robo, 
+            args=([x_red_m, y_red_m, 0], waypoints_formatados), 
+            daemon=True
+        )
         t.start()
-        t.join()
+        # t.join()
         print("AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA")
 
         # enviar_missao_robo(
@@ -467,7 +471,11 @@ def main():
                 print("Falha ao ler frame; encerrando.")
                 break
 
-            frame, mascara, proibido, circulo = processar_frame(frame_bruto, calibracao)
+            tecla = cv2.waitKey(1) & 0xFF
+            if tecla in (ord("q"), ord("Q")):
+                break
+
+            frame, mascara, proibido, circulo = processar_frame(frame_bruto, calibracao, tecla)
 
             cv2.imshow("mascara obstaculos", mascara)
             cv2.imshow("regiao proibida", proibido)
