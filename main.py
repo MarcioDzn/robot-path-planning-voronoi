@@ -22,6 +22,8 @@ from voronoi import (
     extrair_contornos_sites,
 )
 
+from kalman import EKFCamera
+
 CAM_INDEX = 0
 
 IMAGEM_CALIBRACAO = "novo/xadrez4.png"
@@ -42,6 +44,27 @@ V_ANG_MAX = 8.5
 TOL_POSICAO_M = 0.02
 PERIODO_CONTROLE_S = 0.005
 TIMEOUT_MISSAO_S = 120.0
+
+
+THETA_INICIAL_DEG = 0.0          # orientação do robô no referencial da câmera ao iniciar
+EKF_ALPHA = [0.05, 0.01, 0.01, 0.05]
+EKF_SIGMA_X = 0.02               # ruído da câmera em metros
+EKF_SIGMA_Y = 0.02
+
+def criar_leitor_posicao(video, calibracao):
+    """Retorna uma função que lê um frame e devolve (x_m, y_m) do marcador vermelho, ou None."""
+    def ler():
+        ok, frame_bruto = video.read()
+        if not ok:
+            return None
+        frame = adicionar_borda_preta(frame_bruto)   # mesma borda usada na calibração
+        centros, _ = detectarMarcadoresVermelhos(frame)
+        if not centros:
+            return None
+        cx, cy = centros[0]
+        return calibracao.pixel_para_m(cx, cy, ORIGEM_PIXELS)
+    return ler
+
 
 def simplificar_caminho(caminho_px, max_pontos=25):
 
@@ -121,6 +144,7 @@ def enviar_missao_robo(
     waypoints_formatados,
     enviar,
     pose,
+    ler_posicao_camera: Optional[Callable[[], Optional[Tuple[float, float]]]] = None,
     k_l=K_L,
     k_theta=K_THETA,
     v_lin_max=V_LIN_MAX,
@@ -158,6 +182,19 @@ def enviar_missao_robo(
         raise ValueError("Parâmetros do controlador e do loop devem ser valores finitos.")
 
 
+    x0, y0, th0_deg = pose
+
+    ekf = None
+    if ler_posicao_camera is not None:
+        ekf = EKFCamera(
+            alpha=EKF_ALPHA,
+            sigma_x=EKF_SIGMA_X,
+            sigma_y=EKF_SIGMA_Y,
+            sigma_theta=None,      # a câmera só dá (x, y)
+            degrees=True,
+        )
+        ekf.reset(x0, y0, th0_deg)
+
     inicio = time.monotonic()
     ser, rx_q, running, t = connect(PORTA_SERIAL, BAUD_RATE)
 
@@ -166,34 +203,34 @@ def enviar_missao_robo(
     # run_mission(ser, rx_q, waypoints_formatados)
     
     try:
-        print("FOI")
-        # define a pose inicial do robô
-        # TODO: mudar pra a pose que a gente quer
-        set_pose(ser, rx_q, 0, 0, 0)
+        set_pose(ser, rx_q, x0, y0, th0_deg)
         send_v(ser, 0.0, 0.0)
         stop(ser, rx_q)
+
+        v_cmd, w_cmd = 0.0, 0.0
+        t_ant = time.monotonic()
         
-    
         for waypoint in waypoints_formatados:
             # waypoint = (0.1, 0.1, 0)
             objetivo = waypoint[:2]
-
-    
 
             while True:
                 if time.monotonic() - inicio >= timeout_s:
                     raise TimeoutError("Tempo limite da missão excedido.")
 
-                tm = get_telemetry(ser, rx_q)
-                if tm is None:
-                    time.sleep(periodo_s)
-                    continue
-
-                pose_atual = (
-                    tm["x"],
-                    tm["y"],
-                    math.radians(tm["th_deg"]),
-                )
+                if ekf is not None:
+                    z = ler_posicao_camera()                 # (x, y) ou None
+                    agora = time.monotonic()
+                    est = ekf.step((v_cmd, w_cmd), z, dt=agora - t_ant)
+                    t_ant = agora
+                    pose_atual = (est["x"], est["y"], est["th_rad"])
+                else:
+                    # fallback: comportamento antigo, só telemetria
+                    tm = get_telemetry(ser, rx_q)
+                    if tm is None:
+                        time.sleep(periodo_s)
+                        continue
+                    pose_atual = (tm["x"], tm["y"], math.radians(tm["th_deg"]))
 
                 v_lin, v_ang, concluido = controle_referencia_variavel_posicao(
                     pose_atual,
@@ -207,9 +244,11 @@ def enviar_missao_robo(
 
                 if concluido:
                     send_v(ser, 0.0, 0.0)
+                    v_cmd, w_cmd = 0.0, 0.0
                     break
 
                 send_v(ser, v_lin, v_ang)
+                v_cmd, w_cmd = v_lin, v_ang
                 time.sleep(periodo_s)
 
     finally:
@@ -284,7 +323,7 @@ def aguardar_calibracao(video):
             return None
 
 
-def processar_frame(frame_bruto, calibracao):
+def processar_frame(frame_bruto, calibracao, video=None):
     frame = adicionar_borda_preta(frame_bruto)
     if frame is None:
         raise FileNotFoundError("Não foi possível abrir a imagem de processamento")
@@ -383,10 +422,12 @@ def processar_frame(frame_bruto, calibracao):
     # print(waypoints_formatados)
     tecla = cv2.waitKey(1) & 0xFF
     if tecla in (ord("s"), ord("S")):
+        ler = criar_leitor_posicao(video, calibracao) if video is not None else None
         enviar_missao_robo(
             waypoints_formatados,
             ENVIAR_PARA_ROBO,
-            pose=(x_red_m, y_red_m, 0.0),
+            pose=(x_red_m, y_red_m, THETA_INICIAL_DEG),
+            ler_posicao_camera=ler,
         )
 
     elif tecla in (ord('t'), ord('T')):
@@ -424,7 +465,7 @@ def main():
                 f"Não foi possível abrir a imagem: {IMAGEM_PROCESSAMENTO}"
             )
 
-        frame, mascara, proibido, circulo = processar_frame(frame_bruto, calibracao)
+        frame, mascara, proibido, circulo = processar_frame(frame_bruto, calibracao, video)
         cv2.imshow("mascara obstaculos", mascara)
         cv2.imshow("regiao proibida", proibido)
         cv2.imshow("Exclusao robô", circulo)
