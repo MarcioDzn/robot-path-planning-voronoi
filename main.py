@@ -22,6 +22,8 @@ from voronoi import (
     extrair_contornos_sites,
 )
 
+import RF_posicao_rv as rv
+
 CAM_INDEX = 0
 
 IMAGEM_CALIBRACAO = "novo/xadrez4.png"
@@ -158,13 +160,22 @@ def enviar_missao_robo(
         raise ValueError("Parâmetros do controlador e do loop devem ser valores finitos.")
 
 
-    inicio = time.monotonic()
-    ser, rx_q, running, t = connect(PORTA_SERIAL, BAUD_RATE)
+    #inicio = time.monotonic()
+
+    rv.iniciar(PORTA_SERIAL)
+
+    rv.zerar()
+    rv.estado()
 
     waypoints_formatados = [(0.1, 0, 0),(0.2, 0.1, 0)]
+    rv.executar_trajetoria(waypoints_formatados, timeout_por_ponto=20.0)
 
     # run_mission(ser, rx_q, waypoints_formatados)
+
+    rv.parar()
+    rv.fechar()
     
+    '''
     try:
         print("FOI")
         # define a pose inicial do robô
@@ -215,6 +226,7 @@ def enviar_missao_robo(
     finally:
         send_v(ser, 0.0, 0.0)
         close(ser, running, t)
+    '''
 
 
 def desenharResultados(frame, objetos: list[Objeto], calibracao: Calibracao):
