@@ -12,7 +12,6 @@ from calibracao import (
     calibrar_xadrez,
     desenhar_referencial,
 )
-from RF_High_Level_Position_Control_TEC220 import connect, set_pose, run_mission, stop, get_telemetry, send_v, close
 from proc_img import detectarFormas, detectarMarcadoresVermelhos
 from voronoi import (
     build_voronoi_roadmap,
@@ -66,13 +65,7 @@ def formatar_waypoints(caminho_m):
     waypoints_formatados = []
     n_pts = len(caminho_m)
     for i in range(n_pts):
-        x, y = caminho_m[i]
-        if i < n_pts - 1:
-            dx = caminho_m[i + 1][0] - x
-            dy = caminho_m[i + 1][1] - y
-            th = np.degrees(np.arctan2(dy, dx))
-        else:
-            th = waypoints_formatados[-1][2] if waypoints_formatados else 0.0
+        x, y = caminho_m[i]           
 
         # robô não precisa saber da orientação
         waypoints_formatados.append((float(x), float(y)))
@@ -391,6 +384,7 @@ def processar_frame(frame_bruto, calibracao):
         t = threading.Thread(target=enviar_missao_robo, args=([x_red_m, y_red_m, 0], waypoints_formatados))
         t.start()
         t.join()
+        print("AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA")
 
         # enviar_missao_robo(
         #     [x_red_m, y_red_m, 0],
@@ -398,10 +392,7 @@ def processar_frame(frame_bruto, calibracao):
         # )
 
     elif tecla in (ord('t'), ord('T')):
-        ser = connect(PORTA_SERIAL, BAUD_RATE)
-        print("[Bluetooth] Conectado!")    
-        set_pose(ser, x_red_m, y_red_m, 0)
-        print(f"posição inicial: {x_red_m, y_red_m}")
+        pass
 
     desenhar_referencial(frame, calibracao, ORIGEM_PIXELS)
     frame = desenharResultados(frame, objetos, calibracao)
