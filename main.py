@@ -162,7 +162,7 @@ def enviar_missao_robo(
 
     #inicio = time.monotonic()
 
-    rv.iniciar(PORTA_SERIAL)
+    rv.iniciar(PORTA_SERIAL, BAUD_RATE)
 
     rv.zerar()
     rv.estado()

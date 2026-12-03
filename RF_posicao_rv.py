@@ -246,12 +246,12 @@ def controlador_posicao(x, y, th_rad, xd, yd):
 _robot = None
 
 
-def iniciar(port="COM14"):
+def iniciar(port="COM14", baud=115200):
     global _robot, _fase_atual
     if _robot is not None:
         print("Já está ligado. Usa fechar() primeiro.")
         return
-    _robot = _RobotClient(port)
+    _robot = _RobotClient(port, baud)
     _robot.start()
     _fase_atual = "INICIAL"
     print(f"Ligado em {port} a 115200 baud. Pronto.")
