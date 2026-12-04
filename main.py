@@ -25,9 +25,9 @@ import RF_posicao_rv as rv
 
 CAM_INDEX = 0
 
-IMAGEM_CALIBRACAO = "novo/xadrez4.png"
+IMAGEM_CALIBRACAO = "novo/xadrez6.png"
 IMAGEM_PROCESSAMENTO = "novo/image2.png"
-LADO_QUADRADO_M = 2.35 / 100
+LADO_QUADRADO_M = 3 / 100
 ORIGEM_PIXELS = (600, 400)
 INICIO_M = (-30.0 / 100, 23.0 / 100)
 OBJETIVO_M = (0.7,-0.1) #(-55.0 / 100, 0.0 / 100)
@@ -281,7 +281,7 @@ def aguardar_calibracao(video):
             return None
 
 
-def processar_frame(frame_bruto, calibracao, tecla):
+def processar_frame(frame_bruto, calibracao, caminho_real):
     frame = adicionar_borda_preta(frame_bruto)
     if frame is None:
         raise FileNotFoundError("Não foi possível abrir a imagem de processamento")
@@ -329,7 +329,7 @@ def processar_frame(frame_bruto, calibracao, tecla):
         caminho_m = np.empty((0, 2))
         waypoints_formatados = []
     else:
-        caminho_px = simplificar_caminho(np.array(caminho_px), max_pontos=15)
+        caminho_px = simplificar_caminho(np.array(caminho_px), max_pontos=7)
         
         caminho_m = np.array(
             [calibracao.pixel_para_m(x, y, ORIGEM_PIXELS) for x, y in caminho_px],
@@ -355,7 +355,7 @@ def processar_frame(frame_bruto, calibracao, tecla):
     cv2.circle(frame, centro_px, 6, (0, 0, 255), -1)
     cv2.putText(
         frame,
-        f"Vermelho ({x_red_m:.1f}, {y_red_m:.1f}) m",
+        f"({x_red_m:.2f}, {y_red_m:.2f}) m",
         (centro_px[0] + 10, centro_px[1] - 10),
         cv2.FONT_HERSHEY_SIMPLEX,
         0.6,
@@ -370,7 +370,7 @@ def processar_frame(frame_bruto, calibracao, tecla):
     cv2.circle(frame, centro_px, 6, (255, 0, 0), -1)
     cv2.putText(
         frame,
-        f"Destino ({x_m:.1f}, {y_m:.1f}) m",
+        f"({x_m:.2f}, {y_m:.2f}) m",
         (centro_px[0] + 10, centro_px[1] - 10),
         cv2.FONT_HERSHEY_SIMPLEX,
         0.6,
@@ -379,8 +379,9 @@ def processar_frame(frame_bruto, calibracao, tecla):
     )
     # print(waypoints_formatados)
     tecla = cv2.waitKey(1) & 0xFF
+    real_path = None
     if tecla in (ord("s"), ord("S")):
-
+        real_path = caminho_px
         t = threading.Thread(
             target=enviar_missao_robo, 
             args=([x_red_m, y_red_m, 0], waypoints_formatados), 
@@ -401,7 +402,7 @@ def processar_frame(frame_bruto, calibracao, tecla):
     desenhar_referencial(frame, calibracao, ORIGEM_PIXELS)
     frame = desenharResultados(frame, objetos, calibracao)
 
-    return frame, mascara, proibido, circulo
+    return frame, mascara, proibido, circulo, real_path
 
 
 def main():
@@ -426,8 +427,9 @@ def main():
             raise FileNotFoundError(
                 f"Não foi possível abrir a imagem: {IMAGEM_PROCESSAMENTO}"
             )
+        
+        frame, mascara, proibido, circulo, caminho = processar_frame(frame_bruto, calibracao, None)
 
-        frame, mascara, proibido, circulo = processar_frame(frame_bruto, calibracao)
         cv2.imshow("mascara obstaculos", mascara)
         cv2.imshow("regiao proibida", proibido)
         cv2.imshow("Exclusao robô", circulo)
@@ -465,6 +467,9 @@ def main():
             f"quadrados detectados: {calibracao.quadrados_detectados}"
         )
 
+        caminho_salvo = None
+        caminho = []
+
         while True:
             ok, frame_bruto = video.read()
             if not ok:
@@ -475,7 +480,22 @@ def main():
             if tecla in (ord("q"), ord("Q")):
                 break
 
-            frame, mascara, proibido, circulo = processar_frame(frame_bruto, calibracao, tecla)
+            frame, mascara, proibido, circulo, caminho = processar_frame(frame_bruto, calibracao, caminho_salvo)
+
+
+            if caminho is not None and len(caminho) >= 2:
+                caminho_salvo = caminho
+
+
+            if caminho_salvo is not None and len(caminho_salvo) >= 1:
+                for p in caminho_salvo:
+                    cv2.circle(
+                        frame,
+                        tuple(np.round(p).astype(int)),
+                        radius=5,
+                        color=(0, 133, 242),
+                        thickness=-1,
+                    )
 
             cv2.imshow("mascara obstaculos", mascara)
             cv2.imshow("regiao proibida", proibido)

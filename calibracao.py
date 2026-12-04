@@ -3,7 +3,7 @@ from dataclasses import dataclass
 import cv2
 import numpy as np
 
-AJUSTE_ANGULO_GRAUS = 83
+AJUSTE_ANGULO_GRAUS = 0
 
 def adicionar_borda_preta(imagem):
     return cv2.copyMakeBorder(
