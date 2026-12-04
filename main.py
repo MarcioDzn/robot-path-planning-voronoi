@@ -20,7 +20,7 @@ from voronoi import (
     dijkstra_on_edges,
     extrair_contornos_sites,
 )
-
+from fusao import FusaoPose
 import RF_posicao_rv as rv
 
 CAM_INDEX = 0
@@ -30,7 +30,7 @@ IMAGEM_PROCESSAMENTO = "novo/image2.png"
 LADO_QUADRADO_M = 3 / 100
 ORIGEM_PIXELS = (600, 400)
 INICIO_M = (-30.0 / 100, 23.0 / 100)
-OBJETIVO_M = (0.7,-0.1) #(-55.0 / 100, 0.0 / 100)
+OBJETIVO_M = (-0.7,0.1) #(-55.0 / 100, 0.0 / 100)
 RAIO_ROBO_M = 12.5 / 100
 
 ENVIAR_PARA_ROBO = True
@@ -43,6 +43,8 @@ V_ANG_MAX = 8.5
 TOL_POSICAO_M = 0.02
 PERIODO_CONTROLE_S = 0.005
 TIMEOUT_MISSAO_S = 120.0
+
+fusao = FusaoPose()
 
 def simplificar_caminho(caminho_px, max_pontos=10):
 
@@ -116,102 +118,24 @@ def enviar_missao_robo(
     ponto_robo,
     waypoints_formatados
 ):
-    """Lê a pose e chama run_mission com velocidade linear e angular."""
-    # if not enviar:
-    #     print("\n[Modo Simulação] Envio para o robô desativado (ENVIAR_PARA_ROBO = False).")
-    #     return
-
-    # if not waypoints_formatados:
-    #     print("Missão não enviada: nenhum waypoint válido.")
-    #     return
-    # if pose is None:
-    #     raise RuntimeError(
-    #         "Configure OBTER_POSE_ROBO antes de enviar a missão."
-    #     )
-    # if (
-    #     k_l < 0
-    #     or k_theta < 0
-    #     or v_lin_max <= 0
-    #     or v_ang_max <= 0
-    #     or tol <= 0
-    #     or periodo_s <= 0
-    #     or timeout_s <= 0
-    # ):
-    #     raise ValueError("Ganhos não podem ser negativos; limites, tolerância e tempos devem ser positivos.")
-    # if not all(
-    #     math.isfinite(valor)
-    #     for valor in (k_l, k_theta, v_lin_max, v_ang_max, tol, periodo_s, timeout_s)
-    # ):
-    #     raise ValueError("Parâmetros do controlador e do loop devem ser valores finitos.")
-
-
-    #inicio = time.monotonic()
 
     rv.iniciar(PORTA_SERIAL, BAUD_RATE)
 
-    rv.set_new_pose(ponto_robo)
-    rv.estado()
-
-    # waypoints_formatados = [(0.1, 0, 0),(0.2, 0.1, 0)]
-    rv.executar_trajetoria(waypoints_formatados, timeout_por_ponto=30.0)
-
-    # run_mission(ser, rx_q, waypoints_formatados)
-
-    rv.parar()
-    rv.fechar()
-    
-    '''
     try:
-        print("FOI")
-        # define a pose inicial do robô
-        # TODO: mudar pra a pose que a gente quer
-        set_pose(ser, rx_q, 0, 0, 0)
-        send_v(ser, 0.0, 0.0)
-        stop(ser, rx_q)
+        rv.set_new_pose(ponto_robo)
+        rv.estado()
+        fusao.iniciar(ponto_robo[0], ponto_robo[1],
+                      math.radians(ponto_robo[2]))
         
-    
-        for waypoint in waypoints_formatados:
-            # waypoint = (0.1, 0.1, 0)
-            objetivo = waypoint[:2]
-
-    
-
-            while True:
-                if time.monotonic() - inicio >= timeout_s:
-                    raise TimeoutError("Tempo limite da missão excedido.")
-
-                tm = get_telemetry(ser, rx_q)
-                if tm is None:
-                    time.sleep(periodo_s)
-                    continue
-
-                pose_atual = (
-                    tm["x"],
-                    tm["y"],
-                    math.radians(tm["th_deg"]),
-                )
-
-                v_lin, v_ang, concluido = controle_referencia_variavel_posicao(
-                    pose_atual,
-                    objetivo,
-                    k_l,
-                    k_theta,
-                    v_lin_max,
-                    v_ang_max,
-                    tol,
-                )
-
-                if concluido:
-                    send_v(ser, 0.0, 0.0)
-                    break
-
-                send_v(ser, v_lin, v_ang)
-                time.sleep(periodo_s)
+        rv.set_pose_provider(fusao.pose)
+        rv.estado()
+        rv.executar_trajetoria(waypoints_formatados, timeout_por_ponto=40.0)
 
     finally:
-        send_v(ser, 0.0, 0.0)
-        close(ser, running, t)
-    '''
+        rv.set_pose_provider(None)
+        rv.parar()
+        rv.fechar()
+    
 
 
 def desenharResultados(frame, objetos: list[Objeto], calibracao: Calibracao):
@@ -329,7 +253,7 @@ def processar_frame(frame_bruto, calibracao, caminho_real):
         caminho_m = np.empty((0, 2))
         waypoints_formatados = []
     else:
-        caminho_px = simplificar_caminho(np.array(caminho_px), max_pontos=7)
+        caminho_px = simplificar_caminho(np.array(caminho_px), max_pontos=21)
         
         caminho_m = np.array(
             [calibracao.pixel_para_m(x, y, ORIGEM_PIXELS) for x, y in caminho_px],
@@ -351,6 +275,10 @@ def processar_frame(frame_bruto, calibracao, caminho_real):
     # marcacao do centro vermelho
     x_px, y_px = inicio_px
     x_red_m, y_red_m = calibracao.pixel_para_m(x_px, y_px, ORIGEM_PIXELS)
+    
+    if centros_vermelhos:
+        fusao.atualizar_camera(x_red_m, y_red_m)
+
     centro_px = (int(round(x_px)), int(round(y_px)))
     cv2.circle(frame, centro_px, 6, (0, 0, 255), -1)
     cv2.putText(
@@ -384,7 +312,7 @@ def processar_frame(frame_bruto, calibracao, caminho_real):
         real_path = caminho_px
         t = threading.Thread(
             target=enviar_missao_robo, 
-            args=([x_red_m, y_red_m, 0], waypoints_formatados), 
+            args=([x_red_m, y_red_m, 0], waypoints_formatados[1:]), 
             daemon=True
         )
         t.start()

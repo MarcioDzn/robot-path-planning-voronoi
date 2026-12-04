@@ -26,12 +26,13 @@ import serial
 # =============================================================================
 # Roteiro (Sec. 1.4/7.2): R=0.04, L=0.26
 # Teu firmware (main.c):  R=0.0425, L=0.175
-ROBOT_R = 0.0425        # raio da roda [m]
+# ROBOT_R = 0.0425        # raio da roda [m]
+ROBOT_R = 0.03675
 ROBOT_L = 0.175         # distância entre rodas [m]
 
 # ---- Ganhos (roteiro Sec. 4.5) ----
-K_l   = 0.3             # ganho de deslocamento              (eq. 38)
-K_th  = 0.15             # ganho de orientação                (eq. 39)
+K_l   = 0.25             # ganho de deslocamento              (eq. 38)
+K_th  = 0.5             # ganho de orientação                (eq. 39)
 
 # ---- Histerese (resolve oscilação GIRAR<->ANDAR) ----
 DELTA_GIRAR  = 0.15     # rad ≈ 8.6° — entra em ANDAR quando |Δθ| < isto
@@ -244,7 +245,13 @@ def controlador_posicao(x, y, th_rad, xd, yd):
 #  API DE ALTO NÍVEL
 # =============================================================================
 _robot = None
+_pose_provider = None   # função (v, w) -> (x, y, th_rad)
 
+
+def set_pose_provider(fn):
+    """Define de onde o controlador lê a pose (ex.: EKF). None = odometria pura."""
+    global _pose_provider
+    _pose_provider = fn
 
 def iniciar(port="COM14", baud=115200):
     global _robot, _fase_atual
@@ -333,9 +340,10 @@ def ir_para(xd, yd, th_d_deg=None, timeout=30.0, verbose=True):
     while True:
         # 1) pose actual
         p, tel = _robot.get_state()
-        x  = p["x"]
-        y  = p["y"]
-        th = math.radians(p["th"])
+        if _pose_provider is not None:
+            x, y, th = _pose_provider(tel["v"], tel["w"])
+        else:
+            x, y, th = p["x"], p["y"], math.radians(p["th"])
 
         # 2) controle
         v, w, fase = controlador_posicao(x, y, th, xd, yd)
