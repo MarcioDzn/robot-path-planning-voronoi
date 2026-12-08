@@ -5,14 +5,14 @@ import threading
 
 class FusaoPose:
     """Liga a câmera (thread principal) ao controle (thread da missão)."""
-    GATE_M = 0.25   # descarta medidas da câmera que "pulam" mais que isso
+    GATE_M = 0.25
 
     def __init__(self):
         self.lock = threading.Lock()
         self.ekf = EKFCamera(
             alpha=[0.05, 0.01, 0.01, 0.05],
             sigma_x=0.015, sigma_y=0.015,
-            sigma_theta=None,      # câmera só dá (x, y), sem orientação
+            sigma_theta=None,
             degrees=False,
         )
         self._z = None
@@ -34,7 +34,7 @@ class FusaoPose:
     def pose(self, v, w):
         """Chamada pelo controle: predição com (v, w) + correção se houver medida nova."""
         with self.lock:
-            z, self._z = self._z, None     # consome: cada medida é usada uma vez só
+            z, self._z = self._z, None
             self.ekf.step(u=(v, w), z=z)
             p = self.ekf.pose
         return p["x"], p["y"], p["th_rad"]

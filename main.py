@@ -12,7 +12,7 @@ from calibracao import (
     calibrar_xadrez,
     desenhar_referencial,
 )
-from proc_img import detectarFormas, detectarMarcadoresVermelhos
+from proc_img import detectarFormas, detectarMarcadoresVermelhos, detectarMarcadoresAmarelos
 from voronoi import (
     build_voronoi_roadmap,
     conectar_ao_roadmap,
@@ -211,11 +211,15 @@ def processar_frame(frame_bruto, calibracao, caminho_real):
         raise FileNotFoundError("Não foi possível abrir a imagem de processamento")
 
     centros_vermelhos, mascara_vermelha = detectarMarcadoresVermelhos(frame)
+    centros_amarelos, mascara_amarela = detectarMarcadoresAmarelos(frame)
 
     if centros_vermelhos:
         inicio_px = centros_vermelhos[0]
     else:
         inicio_px = calibracao.m_para_pixel(*INICIO_M, ORIGEM_PIXELS)
+
+    if centros_amarelos:
+        referencia_angulo_px = centros_amarelos[0]
 
     objetivo_px = calibracao.m_para_pixel(*OBJETIVO_M, ORIGEM_PIXELS)
 
@@ -305,14 +309,22 @@ def processar_frame(frame_bruto, calibracao, caminho_real):
         (0, 0, 255),
         2,
     )
-    # print(waypoints_formatados)
+
+
+    x_px, y_px = referencia_angulo_px
+    x_yel_m, y_yel_m = calibracao.pixel_para_m(x_px, y_px, ORIGEM_PIXELS)
+
+    theta = math.atan2(y_red_m-y_yel_m,x_red_m-x_yel_m)
+
+    print("ANGULO:", theta)
+
     tecla = cv2.waitKey(1) & 0xFF
     real_path = None
     if tecla in (ord("s"), ord("S")):
         real_path = caminho_px
         t = threading.Thread(
             target=enviar_missao_robo, 
-            args=([x_red_m, y_red_m, 0], waypoints_formatados[1:]), 
+            args=([x_red_m, y_red_m, theta], waypoints_formatados[1:]), 
             daemon=True
         )
         t.start()

@@ -110,6 +110,60 @@ def detectarMarcadoresVermelhos(frame):
 
     return centros, mascara_marcadores
 
+def detectarMarcadoresAmarelos(frame):
+    hsv = cv2.cvtColor(frame, cv2.COLOR_BGR2HSV)
+
+    mascara_amarelo = cv2.inRange(
+        hsv,
+        np.array([20, 100, 100]),
+        np.array([35, 255, 255]),
+    )
+
+    kernel = np.ones((3, 3), np.uint8)
+    mascara_amarelo = cv2.morphologyEx(
+        mascara_amarelo,
+        cv2.MORPH_OPEN,
+        kernel,
+    )
+    mascara_amarelo = cv2.morphologyEx(
+        mascara_amarelo,
+        cv2.MORPH_CLOSE,
+        kernel,
+    )
+
+    contornos_amarelos, _ = cv2.findContours(
+        mascara_amarelo,
+        cv2.RETR_EXTERNAL,
+        cv2.CHAIN_APPROX_SIMPLE,
+    )
+
+    centros = []
+    mascara_marcadores = np.zeros_like(mascara_amarelo)
+    for contorno in contornos_amarelos:
+        area = cv2.contourArea(contorno)
+        if area < 100:
+            continue
+
+        momentos = cv2.moments(contorno)
+        if momentos["m00"] == 0:
+            continue
+
+        centro = (
+            int(round(momentos["m10"] / momentos["m00"])),
+            int(round(momentos["m01"] / momentos["m00"])),
+        )
+
+        centros.append(centro)
+        cv2.drawContours(
+            mascara_marcadores,
+            [contorno],
+            -1,
+            255,
+            cv2.FILLED,
+        )
+
+    return centros, mascara_marcadores
+
 
 def detectarFormas(frame, mascara_exclusao=None, ponto_central=None, raio_metros=0):
     gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
