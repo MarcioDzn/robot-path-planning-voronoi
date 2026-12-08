@@ -27,8 +27,8 @@ class Calibracao:
         eixo_y = np.array([-np.sin(self.angulo_rad), np.cos(self.angulo_rad)])
 
         return (
-            float(-np.dot(ponto, eixo_x) / self.pixels_por_m),
-            float(np.dot(ponto, eixo_y) / self.pixels_por_m),
+            float(np.dot(ponto, eixo_x) / self.pixels_por_m),
+            float(-np.dot(ponto, eixo_y) / self.pixels_por_m),
         )
 
     def m_para_pixel(self, x_m, y_m, origem_pixels):
@@ -129,8 +129,8 @@ def calibrar_xadrez(imagem, lado_quadrado_m):
 
 def desenhar_referencial(frame, calibracao, origem_pixels):
     origem = np.asarray(origem_pixels, dtype=float)
-    eixo_x = np.array([np.cos(calibracao.angulo_rad), np.sin(calibracao.angulo_rad)])
-    eixo_y = np.array([
+    eixo_x = -np.array([np.cos(calibracao.angulo_rad), np.sin(calibracao.angulo_rad)])
+    eixo_y = -np.array([
         -np.sin(calibracao.angulo_rad), np.cos(calibracao.angulo_rad)
     ])
     altura, largura = frame.shape[:2]

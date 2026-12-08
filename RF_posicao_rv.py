@@ -39,8 +39,8 @@ DELTA_GIRAR  = 0.15     # rad ≈ 8.6° — entra em ANDAR quando |Δθ| < isto
 DELTA_REGIAR = 0.45     # rad ≈ 25.8° — volta a GIRAR se |Δθ| > isto
 
 # ---- Saturação (roteiro Sec. 4.6) ----
-V_MAX = 0.3             # m/s                                (eq. 41)
-W_MAX = 1.0             # rad/s                              (eq. 42)
+V_MAX = 0.1             # m/s                                (eq. 41)
+W_MAX = 0.5             # rad/s                              (eq. 42)
 
 # ---- Tolerâncias (roteiro Sec. 3) ----
 EPS_P  = 0.05           # tol_pos [m]                        (eq. 16)
