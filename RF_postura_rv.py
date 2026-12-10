@@ -163,6 +163,14 @@ class _RobotClient:
         self.ref_active = False
         self._send("<P>")
 
+    def set_new_pose(pose):
+        global _fase_atual
+        _check()
+        _robot.set_pose(pose[0], pose[1], pose[2])
+        _fase_atual = "INICIAL"
+        time.sleep(0.2)
+        print("Pose reposta.")
+
     def set_pose(self, x, y, th_deg):
         self._send(f"<Z,{float(x):.4f},{float(y):.4f},{float(th_deg):.2f}>")
 
@@ -274,6 +282,11 @@ def controlador_postura(x, y, th_rad, xd, yd, thd_rad):
 _robot = None
 
 
+def set_pose_provider(fn):
+    """Define de onde o controlador lê a pose (ex.: EKF). None = odometria pura."""
+    global _pose_provider
+    _pose_provider = fn
+    
 def iniciar(port="COM14"):
     global _robot, _fase_atual
     if _robot is not None:
