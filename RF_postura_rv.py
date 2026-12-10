@@ -29,24 +29,24 @@ import serial
 # =============================================================================
 # Roteiro (Sec. 1.4/7.2): R=0.04, L=0.26
 # Teu firmware (main.c):  R=0.0425, L=0.175
-ROBOT_R = 0.0425
-ROBOT_L = 0.175
+ROBOT_R = 0.03675
+ROBOT_L = 0.175         # distância entre rodas [m]
 
 # ---- Ganhos do roteiro (Sec. 5.5) ----
-K_l  = 0.6          # ganho de deslocamento          (eq. 56)
-K_th = 0.4          # ganho de orientação            (eq. 57)
+K_l   = 0.25             # ganho de deslocamento              (eq. 38)
+K_th  = 0.5             # ganho de orientação                (eq. 39)
 
 # ---- Histerese (resolve oscilação GIRAR<->ANDAR) ----
 DELTA_GIRAR  = 0.15     # rad ≈ 8.6°  — entra em ANDAR
 DELTA_REGIAR = 0.45     # rad ≈ 25.8° — volta a GIRAR
 
 # ---- Saturação (roteiro Sec. 4.6 aplicada também aqui) ----
-V_MAX = 0.4
-W_MAX = 0.7
+V_MAX = 0.1             # m/s                                (eq. 41)
+W_MAX = 0.5             # rad/s                              (eq. 42)
 
 # ---- Tolerâncias (roteiro Sec. 3) ----
-EPS_P  = 0.03              # tol_pos [m]   (eq. 16)
-EPS_TH = math.pi / 90.0    # tol_ang [rad] (eq. 18) ≈ 2°
+EPS_P  = 0.05           # tol_pos [m]                        (eq. 16)
+EPS_TH = math.pi / 90.0 # tol_ang [rad] ≈ 2°                 (eq. 18)
 
 # ---- Limites do link serial ----
 LINK_V_MAX = 0.5

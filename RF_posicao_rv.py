@@ -43,7 +43,7 @@ V_MAX = 0.1             # m/s                                (eq. 41)
 W_MAX = 0.5             # rad/s                              (eq. 42)
 
 # ---- Tolerâncias (roteiro Sec. 3) ----
-EPS_P  = 0.05           # tol_pos [m]                        (eq. 16)
+EPS_P  = 0.08           # tol_pos [m]                        (eq. 16)
 EPS_TH = math.pi / 90.0 # tol_ang [rad] ≈ 2°                 (eq. 18)
 
 # ---- Limites do link serial (firmware clampa nisto) ----

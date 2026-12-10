@@ -22,6 +22,7 @@ from voronoi import (
 )
 from fusao import FusaoPose
 import RF_posicao_rv as rv
+import RF_postura_rv as rvp
 
 CAM_INDEX = 0
 
@@ -30,7 +31,7 @@ IMAGEM_PROCESSAMENTO = "novo/ang3.png"
 LADO_QUADRADO_M = 3 / 100
 ORIGEM_PIXELS = (50, 480)
 INICIO_M = (-30.0 / 100, 23.0 / 100)
-OBJETIVO_M = (-1.1,-0.14) #(-55.0 / 100, 0.0 / 100)
+OBJETIVO_M = (-1.9,-0.14) #(-55.0 / 100, 0.0 / 100)
 RAIO_ROBO_M = 12.5 / 100
 
 ENVIAR_PARA_ROBO = True
@@ -71,6 +72,16 @@ def formatar_waypoints(caminho_m):
 
         # robô não precisa saber da orientação
         waypoints_formatados.append((float(x), float(y)))
+        
+    
+    # pegar angulo de cada waypoint
+    for i in range(1, len(waypoints_formatados)):
+        waypoint_prev = waypoints_formatados[i-1]
+        waypoint_curr = waypoints_formatados[i]
+
+        theta_d = math.atan2(waypoint_curr[0] - waypoint_prev[0], waypoint_curr[1] - waypoint_prev[1])
+
+        waypoints_formatados[i] = (waypoint_curr[0], waypoint_curr[1], -theta_d)
     
     return waypoints_formatados
 
@@ -124,8 +135,7 @@ def enviar_missao_robo(
     try:
         rv.set_new_pose(ponto_robo)
         rv.estado()
-        fusao.iniciar(ponto_robo[0], ponto_robo[1],
-                      math.radians(ponto_robo[2]))
+        fusao.iniciar(ponto_robo[0], ponto_robo[1], ponto_robo[2])
         
         rv.set_pose_provider(fusao.pose)
         rv.estado()
@@ -135,6 +145,27 @@ def enviar_missao_robo(
         rv.set_pose_provider(None)
         rv.parar()
         rv.fechar()
+
+def enviar_missao_robo_postura(
+    ponto_robo,
+    waypoints_formatados
+):
+
+    rvp.iniciar(PORTA_SERIAL, BAUD_RATE)
+
+    try:
+        rvp.set_new_pose(ponto_robo)
+        rvp.estado()
+        fusao.iniciar(ponto_robo[0], ponto_robo[1],ponto_robo[2])
+        
+        rvp.set_pose_provider(fusao.pose)
+        rvp.estado()
+        rvp.executar_trajetoria(waypoints_formatados, timeout_por_ponto=40.0)
+
+    finally:
+        rvp.set_pose_provider(None)
+        rvp.parar()
+        rvp.fechar()
     
 
 
@@ -211,7 +242,7 @@ def processar_frame(frame_bruto, calibracao, caminho_real):
         raise FileNotFoundError("Não foi possível abrir a imagem de processamento")
 
     centros_vermelhos, mascara_vermelha = detectarMarcadoresVermelhos(frame)
-    centros_amarelos, mascara_amarela = detectarMarcadoresAmarelos(frame)
+    centros_amarelos, _ = detectarMarcadoresAmarelos(frame)
 
     if centros_vermelhos:
         inicio_px = centros_vermelhos[0]
@@ -316,29 +347,29 @@ def processar_frame(frame_bruto, calibracao, caminho_real):
     x_px, y_px = referencia_angulo_px
     x_yel_m, y_yel_m = calibracao.pixel_para_m(x_px, y_px, ORIGEM_PIXELS)
 
-    centro_px = (int(round(x_px)), int(round(y_px)))
-    cv2.circle(frame, centro_px, 6, (255, 230, 40), -1)
-    cv2.putText(
-        frame,
-        f"({x_yel_m:.2f}, {y_yel_m:.2f}) m",
-        (centro_px[0] + 10, centro_px[1] - 10),
-        cv2.FONT_HERSHEY_SIMPLEX,
-        0.6,
-        (255, 230, 40),
-        2,
-    )
+    # centro_px = (int(round(x_px)), int(round(y_px)))
+    # cv2.circle(frame, centro_px, 6, (255, 230, 40), -1)
+    # cv2.putText(
+    #     frame,
+    #     f"({x_yel_m:.2f}, {y_yel_m:.2f}) m",
+    #     (centro_px[0] + 10, centro_px[1] - 10),
+    #     cv2.FONT_HERSHEY_SIMPLEX,
+    #     0.6,
+    #     (255, 230, 40),
+    #     2,
+    # )
 
-    print("val",y_yel_m-y_red_m,x_yel_m-x_red_m)
+    # print("val",y_yel_m-y_red_m,x_yel_m-x_red_m)
     theta = -math.atan2(x_yel_m-x_red_m, y_yel_m-y_red_m) 
 
-    print("ANGULO:", theta*180/math.pi)
+    # print("ANGULO:", theta*180/math.pi)
 
     tecla = cv2.waitKey(1) & 0xFF
     real_path = None
     if tecla in (ord("s"), ord("S")):
         real_path = caminho_px
         t = threading.Thread(
-            target=enviar_missao_robo, 
+            target=enviar_missao_robo_postura, 
             args=([x_red_m, y_red_m, theta], waypoints_formatados[1:]), 
             daemon=True
         )
