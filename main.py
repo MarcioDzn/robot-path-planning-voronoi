@@ -369,21 +369,22 @@ def processar_frame(frame_bruto, calibracao, caminho_real):
     if tecla in (ord("s"), ord("S")):
         real_path = caminho_px
         t = threading.Thread(
+            target=enviar_missao_robo, 
+            args=([x_red_m, y_red_m, theta], waypoints_formatados[1:]), 
+            daemon=True
+        )
+        t.start()
+        print("START_POSICAO")
+
+    elif tecla in (ord('t'), ord('T')):
+        real_path = caminho_px
+        t = threading.Thread(
             target=enviar_missao_robo_postura, 
             args=([x_red_m, y_red_m, theta], waypoints_formatados[1:]), 
             daemon=True
         )
         t.start()
-        # t.join()
-        print("AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA")
-
-        # enviar_missao_robo(
-        #     [x_red_m, y_red_m, 0],
-        #     waypoints_formatados
-        # )
-
-    elif tecla in (ord('t'), ord('T')):
-        pass
+        print("START_POSTURA")
 
     desenhar_referencial(frame, calibracao, ORIGEM_PIXELS)
     frame = desenharResultados(frame, objetos, calibracao)

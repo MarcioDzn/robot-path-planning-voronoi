@@ -46,7 +46,7 @@ W_MAX = 0.5             # rad/s                              (eq. 42)
 
 # ---- Tolerâncias (roteiro Sec. 3) ----
 EPS_P  = 0.05           # tol_pos [m]                        (eq. 16)
-EPS_TH = math.pi / 90.0 # tol_ang [rad] ≈ 2°                 (eq. 18)
+EPS_TH = math.pi / 36.0 # tol_ang [rad] ≈ 5°                 (eq. 18)
 
 # ---- Limites do link serial ----
 LINK_V_MAX = 0.5
@@ -325,6 +325,14 @@ def zerar():
     global _fase_atual
     _check()
     _robot.set_pose(0.0, 0.0, 0.0)
+    _fase_atual = "INICIAL"
+    time.sleep(0.2)
+    print("Pose reposta.")
+
+def set_new_pose(pose):
+    global _fase_atual
+    _check()
+    _robot.set_pose(pose[0], pose[1], pose[2])
     _fase_atual = "INICIAL"
     time.sleep(0.2)
     print("Pose reposta.")
