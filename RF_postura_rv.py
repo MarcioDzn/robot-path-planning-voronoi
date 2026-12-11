@@ -41,8 +41,8 @@ DELTA_GIRAR  = 0.15     # rad ≈ 8.6°  — entra em ANDAR
 DELTA_REGIAR = 0.45     # rad ≈ 25.8° — volta a GIRAR
 
 # ---- Saturação (roteiro Sec. 4.6 aplicada também aqui) ----
-V_MAX = 0.1             # m/s                                (eq. 41)
-W_MAX = 0.5             # rad/s                              (eq. 42)
+V_MAX = 0.05             # m/s                                (eq. 41)
+W_MAX = 0.25             # rad/s                              (eq. 42)
 
 # ---- Tolerâncias (roteiro Sec. 3) ----
 EPS_P  = 0.05           # tol_pos [m]                        (eq. 16)
@@ -287,12 +287,12 @@ def set_pose_provider(fn):
     global _pose_provider
     _pose_provider = fn
     
-def iniciar(port="COM14"):
+def iniciar(port="COM14", baud=115200):
     global _robot, _fase_atual
     if _robot is not None:
         print("Já está ligado. Usa fechar() primeiro.")
         return
-    _robot = _RobotClient(port)
+    _robot = _RobotClient(port, baud)
     _robot.start()
     _fase_atual = "INICIAL"
     print(f"Ligado em {port} a 115200 baud. Pronto.")

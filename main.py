@@ -31,7 +31,7 @@ IMAGEM_PROCESSAMENTO = "novo/ang3.png"
 LADO_QUADRADO_M = 3 / 100
 ORIGEM_PIXELS = (50, 480)
 INICIO_M = (-30.0 / 100, 23.0 / 100)
-OBJETIVO_M = (-1.9,-0.14) #(-55.0 / 100, 0.0 / 100)
+OBJETIVO_M = (1.5,0) #(-55.0 / 100, 0.0 / 100)
 RAIO_ROBO_M = 12.5 / 100
 
 ENVIAR_PARA_ROBO = True
@@ -79,11 +79,80 @@ def formatar_waypoints(caminho_m):
         waypoint_prev = waypoints_formatados[i-1]
         waypoint_curr = waypoints_formatados[i]
 
-        theta_d = math.atan2(waypoint_curr[0] - waypoint_prev[0], waypoint_curr[1] - waypoint_prev[1])
+        delta_x = waypoint_curr[0] - waypoint_prev[0]
+        delta_y = waypoint_curr[1] - waypoint_prev[1]
+        theta_rad = math.atan2(delta_y, delta_x)
+        theta_deg = math.degrees(theta_rad)
 
-        waypoints_formatados[i] = (waypoint_curr[0], waypoint_curr[1], -theta_d)
+        waypoints_formatados[i] = (
+            waypoint_curr[0],
+            waypoint_curr[1],
+            theta_deg,
+        )
     
     return waypoints_formatados
+
+
+def desenhar_setas_waypoints(frame, caminho_px, waypoints_formatados, calibracao):
+    """Desenha a orientação theta de cada waypoint sobre o ponto laranja."""
+    for i, ponto_px in enumerate(caminho_px):
+        theta = None
+
+        if i < len(waypoints_formatados):
+            waypoint = waypoints_formatados[i]
+            if len(waypoint) >= 3:
+                theta = waypoint[2]
+
+        # O primeiro waypoint não possui theta em formatar_waypoints; usa
+        # a orientação do segmento seguinte para representar a direção inicial.
+        if theta is None and i == 0 and len(waypoints_formatados) >= 2:
+            if len(waypoints_formatados[1]) >= 3:
+                theta = waypoints_formatados[1][2]
+
+        if theta is None:
+            continue
+
+        theta_rad = math.radians(theta)
+        vetor_m = np.array((math.cos(theta_rad), math.sin(theta_rad)), dtype=float)
+        vetor_px = (
+            np.asarray(calibracao.m_para_pixel(*vetor_m, ORIGEM_PIXELS), dtype=float)
+            - calibracao.m_para_pixel(0.0, 0.0, ORIGEM_PIXELS)
+        )
+
+        norma = np.linalg.norm(vetor_px)
+        if norma < 1e-6:
+            continue
+
+        vetor_px = vetor_px / norma
+        ponto = np.round(ponto_px).astype(int)
+        inicio = np.round(ponto - 8.0 * vetor_px).astype(int)
+        fim = np.round(ponto + 18.0 * vetor_px).astype(int)
+
+        cv2.arrowedLine(
+            frame,
+            tuple(inicio),
+            tuple(fim),
+            (0, 133, 242),
+            2,
+            tipLength=0.35,
+        )
+
+        angulo_graus = theta
+        texto = f"theta={angulo_graus:.1f} deg"
+        posicao_texto = (
+            int(np.clip(fim[0] + 8, 0, frame.shape[1] - 120)),
+            int(np.clip(fim[1] - 8, 12, frame.shape[0] - 2)),
+        )
+        cv2.putText(
+            frame,
+            texto,
+            posicao_texto,
+            cv2.FONT_HERSHEY_SIMPLEX,
+            0.45,
+            (0, 133, 242),
+            1,
+            cv2.LINE_AA,
+        )
 
 
 def controle_referencia_variavel_posicao(
@@ -135,7 +204,7 @@ def enviar_missao_robo(
     try:
         rv.set_new_pose(ponto_robo)
         rv.estado()
-        fusao.iniciar(ponto_robo[0], ponto_robo[1], ponto_robo[2])
+        fusao.iniciar(ponto_robo[0], ponto_robo[1], math.radians(ponto_robo[2]))
         
         rv.set_pose_provider(fusao.pose)
         rv.estado()
@@ -156,7 +225,7 @@ def enviar_missao_robo_postura(
     try:
         rvp.set_new_pose(ponto_robo)
         rvp.estado()
-        fusao.iniciar(ponto_robo[0], ponto_robo[1],ponto_robo[2])
+        fusao.iniciar(ponto_robo[0], ponto_robo[1], math.radians(ponto_robo[2]))
         
         rvp.set_pose_provider(fusao.pose)
         rvp.estado()
@@ -309,6 +378,8 @@ def processar_frame(frame_bruto, calibracao, caminho_real):
                 3,
             )
 
+        # desenhar_setas_waypoints(frame, caminho_px, waypoints_formatados, calibracao)
+
     # marcacao do centro vermelho
     x_px, y_px = inicio_px
     x_red_m, y_red_m = calibracao.pixel_para_m(x_px, y_px, ORIGEM_PIXELS)
@@ -360,14 +431,20 @@ def processar_frame(frame_bruto, calibracao, caminho_real):
     # )
 
     # print("val",y_yel_m-y_red_m,x_yel_m-x_red_m)
-    theta = -math.atan2(x_yel_m-x_red_m, y_yel_m-y_red_m) 
+    delta_x = x_red_m - x_yel_m
+    delta_y = y_yel_m - y_red_m
+    theta_rad = math.atan2(delta_x, delta_y)
+    theta = math.degrees(theta_rad)
 
-    # print("ANGULO:", theta*180/math.pi)
+
+
+    print("ANGULO:", theta, delta_x, delta_y)
 
     tecla = cv2.waitKey(1) & 0xFF
     real_path = None
     if tecla in (ord("s"), ord("S")):
         real_path = caminho_px
+        print(waypoints_formatados[1:])
         t = threading.Thread(
             target=enviar_missao_robo, 
             args=([x_red_m, y_red_m, theta], waypoints_formatados[1:]), 

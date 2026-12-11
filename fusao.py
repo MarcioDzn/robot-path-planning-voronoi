@@ -13,7 +13,7 @@ class FusaoPose:
             alpha=[0.05, 0.01, 0.01, 0.05],
             sigma_x=0.015, sigma_y=0.015,
             sigma_theta=None,
-            degrees=False,
+            degrees=True,
         )
         self._z = None
 
