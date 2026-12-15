@@ -21,6 +21,7 @@ from voronoi import (
     extrair_contornos_sites,
 )
 from fusao import FusaoPose
+from plotar_historico import plotar_historico
 import RF_posicao_rv as rv
 import RF_postura_rv as rvp
 
@@ -205,7 +206,7 @@ def enviar_missao_robo(
         rv.set_new_pose(ponto_robo)
         rv.estado()
         fusao.iniciar(ponto_robo[0], ponto_robo[1], math.radians(ponto_robo[2]), None)
-        fusao.iniciar_historico(waypoints_formatados)
+        fusao.iniciar_historico(waypoints_formatados, ponto_robo)
         
         rv.set_pose_provider(fusao.pose)
         rv.set_convergence_callback(fusao.registrar_convergencia_waypoint)
@@ -223,6 +224,11 @@ def enviar_missao_robo(
             finally:
                 caminho_historico = fusao.salvar_historico()
                 print(f"Histórico salvo em: {caminho_historico}")
+                try:
+                    caminho_grafico = plotar_historico(caminho_historico)
+                    print(f"Gráfico salvo em: {caminho_grafico}")
+                except Exception as erro:
+                    print(f"Não foi possível gerar o gráfico: {erro}")
 
 def enviar_missao_robo_SEM_EKF(
     ponto_robo,
@@ -251,7 +257,7 @@ def enviar_missao_robo_postura(
         rvp.set_new_pose(ponto_robo)
         rvp.estado()
         fusao.iniciar(ponto_robo[0], ponto_robo[1], math.radians(ponto_robo[2]), np.deg2rad(1))
-        fusao.iniciar_historico(waypoints_formatados)
+        fusao.iniciar_historico(waypoints_formatados, ponto_robo)
         
         rvp.set_pose_provider(fusao.pose)
         rvp.set_convergence_callback(fusao.registrar_convergencia_waypoint)
@@ -269,6 +275,11 @@ def enviar_missao_robo_postura(
             finally:
                 caminho_historico = fusao.salvar_historico()
                 print(f"Histórico salvo em: {caminho_historico}")
+                try:
+                    caminho_grafico = plotar_historico(caminho_historico)
+                    print(f"Gráfico salvo em: {caminho_grafico}")
+                except Exception as erro:
+                    print(f"Não foi possível gerar o gráfico: {erro}")
 
 def enviar_missao_robo_postura_SEM_EKF(
     ponto_robo,

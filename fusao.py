@@ -23,19 +23,30 @@ class FusaoPose:
         self._camera_latest = None
         self._ultima_odometria = None
         self.historico = {
+            "inicio": None,
             "waypoints": [],
+            "medidas_camera": [],
             "amostras": [],
             "convergencias_waypoints": [],
         }
 
-    def iniciar_historico(self, waypoints):
-        """Inicia o histórico para uma missão, guardando a rota uma vez."""
+    def iniciar_historico(self, waypoints, inicio=None):
+        """Inicia o histórico da missão com a posição inicial e a rota."""
         with self.lock:
             self.historico = {
+                "inicio": (
+                    None if inicio is None else {
+                        "x_m": float(inicio[0]),
+                        "y_m": float(inicio[1]),
+                    }
+                ),
                 "waypoints": [[float(valor) for valor in ponto] for ponto in waypoints],
+                "medidas_camera": [],
                 "amostras": [],
                 "convergencias_waypoints": [],
             }
+            self._camera_latest = None
+            self._ultima_odometria = None
 
     def salvar_historico(self, caminho=None):
         """Salva uma cópia consistente do histórico em JSON."""
@@ -68,12 +79,15 @@ class FusaoPose:
         x, y em metros e theta em radianos.
         """
         with self.lock:
+            timestamp = time.perf_counter()
             self._camera_latest = {
-                "timestamp_monotonic_s": time.perf_counter(),
+                "timestamp_monotonic_s": timestamp,
                 "x_m": float(x),
                 "y_m": float(y),
                 "theta_rad": float(theta_rad),
+                "passou_gate_ekf": False,
             }
+            self.historico["medidas_camera"].append(self._camera_latest.copy())
 
             if self.ekf.mu is None:
                 return
@@ -87,6 +101,8 @@ class FusaoPose:
             if distancia > self.GATE_M:
                 return
 
+            self._camera_latest["passou_gate_ekf"] = True
+            self.historico["medidas_camera"][-1]["passou_gate_ekf"] = True
             self._z = (
                 float(x),
                 float(y),
