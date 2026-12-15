@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 
 import matplotlib
+import numpy as np
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -84,6 +85,107 @@ def plotar_historico(caminho_json):
     fig.tight_layout()
 
     caminho_png = caminho_json.with_suffix(".png")
+    fig.savefig(caminho_png, dpi=160)
+    plt.close(fig)
+    return caminho_png
+
+
+def plotar_distancias_camera(caminho_json):
+    """Plota distância 2D câmera-EKF e câmera-odometria ao longo do tempo."""
+    caminho_json = Path(caminho_json)
+    with caminho_json.open(encoding="utf-8") as arquivo:
+        historico = json.load(arquivo)
+
+    camera = [
+        ponto for ponto in historico.get("medidas_camera", [])
+        if ponto.get("timestamp_monotonic_s") is not None
+        and ponto.get("x_m") is not None
+        and ponto.get("y_m") is not None
+    ]
+    amostras = [
+        amostra for amostra in historico.get("amostras", [])
+        if amostra.get("timestamp_monotonic_s") is not None
+    ]
+    if not camera or len(amostras) < 2:
+        return None
+
+    camera.sort(key=lambda ponto: ponto["timestamp_monotonic_s"])
+    amostras.sort(key=lambda amostra: amostra["timestamp_monotonic_s"])
+    tempo_origem = camera[0]["timestamp_monotonic_s"]
+    tempo_camera = np.asarray(
+        [ponto["timestamp_monotonic_s"] for ponto in camera], dtype=float
+    )
+    x_camera = np.asarray([ponto["x_m"] for ponto in camera], dtype=float)
+    y_camera = np.asarray([ponto["y_m"] for ponto in camera], dtype=float)
+
+    fig, (ax_dist, ax_rms) = plt.subplots(
+        2, 1, figsize=(11, 8), sharex=True
+    )
+    series_plotadas = 0
+
+    for chave, rotulo, cor in (
+        ("ekf_estimado", "EKF–câmera", "tab:blue"),
+        ("odometria", "Odometria–câmera", "tab:orange"),
+    ):
+        validas = [
+            amostra for amostra in amostras
+            if amostra.get(chave) is not None
+            and amostra[chave].get("x_m") is not None
+            and amostra[chave].get("y_m") is not None
+        ]
+        if len(validas) < 2:
+            continue
+
+        tempos = np.asarray(
+            [amostra["timestamp_monotonic_s"] for amostra in validas], dtype=float
+        )
+        x_robo = np.asarray([amostra[chave]["x_m"] for amostra in validas], dtype=float)
+        y_robo = np.asarray([amostra[chave]["y_m"] for amostra in validas], dtype=float)
+        tempos, indices_unicos = np.unique(tempos, return_index=True)
+        x_robo = x_robo[indices_unicos]
+        y_robo = y_robo[indices_unicos]
+        if len(tempos) < 2:
+            continue
+
+        dentro_intervalo = (tempo_camera >= tempos[0]) & (tempo_camera <= tempos[-1])
+        if not np.any(dentro_intervalo):
+            continue
+
+        t = tempo_camera[dentro_intervalo]
+        erro_x = x_camera[dentro_intervalo] - np.interp(t, tempos, x_robo)
+        erro_y = y_camera[dentro_intervalo] - np.interp(t, tempos, y_robo)
+        distancia = np.hypot(erro_x, erro_y)
+        rms_final = float(np.sqrt(np.mean(distancia**2)))
+        rms_acumulado = np.sqrt(
+            np.cumsum(distancia**2) / np.arange(1, len(distancia) + 1)
+        )
+        t_relativo = t - tempo_origem
+
+        ax_dist.plot(t_relativo, distancia, color=cor, linewidth=1.2,
+                     label=rotulo)
+        ax_rms.plot(t_relativo, rms_acumulado, color=cor, linewidth=1.5,
+                    label=f"RMS {rotulo} (final {rms_final:.4f} m)")
+        ax_rms.axhline(rms_final, color=cor, linestyle="--", alpha=0.6)
+        series_plotadas += 1
+
+    if series_plotadas == 0:
+        plt.close(fig)
+        return None
+
+    ax_dist.set_title("Distância câmera–estimativas do robô")
+    ax_dist.set_ylabel("Distância 2D (m)")
+    ax_dist.grid(True, alpha=0.3)
+    ax_dist.legend(loc="best")
+
+    ax_rms.set_xlabel("Tempo desde a primeira medição da câmera (s)")
+    ax_rms.set_ylabel("RMS acumulado da distância (m)")
+    ax_rms.grid(True, alpha=0.3)
+    ax_rms.legend(loc="best")
+
+    fig.tight_layout()
+    caminho_png = caminho_json.with_name(
+        f"{caminho_json.stem}_distancias_camera_estimativas.png"
+    )
     fig.savefig(caminho_png, dpi=160)
     plt.close(fig)
     return caminho_png

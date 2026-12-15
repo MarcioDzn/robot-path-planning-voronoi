@@ -21,7 +21,7 @@ from voronoi import (
     extrair_contornos_sites,
 )
 from fusao import FusaoPose
-from plotar_historico import plotar_historico
+from plotar_historico import plotar_distancias_camera, plotar_historico
 import RF_posicao_rv as rv
 import RF_postura_rv as rvp
 
@@ -229,6 +229,14 @@ def enviar_missao_robo(
                     print(f"Gráfico salvo em: {caminho_grafico}")
                 except Exception as erro:
                     print(f"Não foi possível gerar o gráfico: {erro}")
+                try:
+                    caminho_distancias = plotar_distancias_camera(caminho_historico)
+                    if caminho_distancias is None:
+                        print("Gráfico de distâncias não gerado: dados insuficientes.")
+                    else:
+                        print(f"Gráfico de distâncias salvo em: {caminho_distancias}")
+                except Exception as erro:
+                    print(f"Não foi possível gerar o gráfico de distâncias: {erro}")
 
 def enviar_missao_robo_SEM_EKF(
     ponto_robo,
@@ -261,6 +269,14 @@ def enviar_missao_robo_SEM_EKF(
                     print(f"Gráfico salvo em: {caminho_grafico}")
                 except Exception as erro:
                     print(f"Não foi possível gerar o gráfico: {erro}")
+                try:
+                    caminho_distancias = plotar_distancias_camera(caminho_historico)
+                    if caminho_distancias is None:
+                        print("Gráfico de distâncias não gerado: dados insuficientes.")
+                    else:
+                        print(f"Gráfico de distâncias salvo em: {caminho_distancias}")
+                except Exception as erro:
+                    print(f"Não foi possível gerar o gráfico de distâncias: {erro}")
 
 def enviar_missao_robo_postura(
     ponto_robo,
@@ -296,6 +312,14 @@ def enviar_missao_robo_postura(
                     print(f"Gráfico salvo em: {caminho_grafico}")
                 except Exception as erro:
                     print(f"Não foi possível gerar o gráfico: {erro}")
+                try:
+                    caminho_distancias = plotar_distancias_camera(caminho_historico)
+                    if caminho_distancias is None:
+                        print("Gráfico de distâncias não gerado: dados insuficientes.")
+                    else:
+                        print(f"Gráfico de distâncias salvo em: {caminho_distancias}")
+                except Exception as erro:
+                    print(f"Não foi possível gerar o gráfico de distâncias: {erro}")
 
 def enviar_missao_robo_postura_SEM_EKF(
     ponto_robo,
@@ -328,6 +352,14 @@ def enviar_missao_robo_postura_SEM_EKF(
                     print(f"Gráfico salvo em: {caminho_grafico}")
                 except Exception as erro:
                     print(f"Não foi possível gerar o gráfico: {erro}")
+                try:
+                    caminho_distancias = plotar_distancias_camera(caminho_historico)
+                    if caminho_distancias is None:
+                        print("Gráfico de distâncias não gerado: dados insuficientes.")
+                    else:
+                        print(f"Gráfico de distâncias salvo em: {caminho_distancias}")
+                except Exception as erro:
+                    print(f"Não foi possível gerar o gráfico de distâncias: {erro}")
 
 
 
