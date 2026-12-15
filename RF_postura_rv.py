@@ -41,11 +41,11 @@ DELTA_GIRAR  = 0.15     # rad ≈ 8.6°  — entra em ANDAR
 DELTA_REGIAR = 0.45     # rad ≈ 25.8° — volta a GIRAR
 
 # ---- Saturação (roteiro Sec. 4.6 aplicada também aqui) ----
-V_MAX = 0.03             # m/s                                (eq. 41)
+V_MAX = 0.08             # m/s                                (eq. 41)
 W_MAX = 0.25             # rad/s                              (eq. 42)
 
 # ---- Tolerâncias (roteiro Sec. 3) ----
-EPS_P  = 0.05          # tol_pos [m]                        (eq. 16)
+EPS_P  = 0.08          # tol_pos [m]                        (eq. 16)
 EPS_TH = math.pi / 36.0 # tol_ang [rad] ≈ 5°                 (eq. 18)
 
 # ---- Limites do link serial ----

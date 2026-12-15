@@ -160,12 +160,19 @@ def conectar_ao_roadmap(ponto, bordas, proibido, k=8):
             novas.append((ponto, v))
     return novas
 
+def _point2(point):
+    coordinates = np.asarray(point, dtype=float).reshape(-1)
+    if coordinates.size != 2:
+        raise ValueError("Cada ponto do grafo deve conter exatamente duas coordenadas.")
+    return float(coordinates[0]), float(coordinates[1])
+
+
 def dijkstra_on_edges(edges, start, goal):
     graph = {}
 
     # constroi o grafo
     for a, b in edges:
-        a, b = tuple(a), tuple(b)
+        a, b = _point2(a), _point2(b)
         dist = np.linalg.norm(np.array(a) - np.array(b))
 
         graph.setdefault(a, []).append((b, dist))
@@ -174,8 +181,8 @@ def dijkstra_on_edges(edges, start, goal):
     if not graph:
         return []
 
-    start = tuple(start)
-    goal = tuple(goal)
+    start = _point2(start)
+    goal = _point2(goal)
 
     # encontra os nós mais próximos do início e do objetivo
     nos = list(graph.keys())

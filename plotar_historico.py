@@ -10,6 +10,66 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 
+MAX_PASSO_TRAJETORIA_M = 0.5
+
+
+def _filtrar_saltos(pontos):
+    """Remove poses não finitas e saltos incompatíveis com uma amostra."""
+    validos = []
+    anterior = None
+    for ponto in pontos:
+        if ponto is None:
+            continue
+        x, y = ponto.get("x_m"), ponto.get("y_m")
+        if x is None or y is None:
+            continue
+        x, y = float(x), float(y)
+        if not np.isfinite(x) or not np.isfinite(y):
+            continue
+        if (
+            anterior is not None
+            and np.hypot(x - anterior[0], y - anterior[1]) > MAX_PASSO_TRAJETORIA_M
+        ):
+            continue
+        validos.append(ponto)
+        anterior = (x, y)
+    return validos
+
+
+def _trajetoria_xy(pontos):
+    """Converte poses em coordenadas, abrindo lacunas nos saltos impossíveis."""
+    xs, ys = [], []
+    anterior = None
+    for ponto in pontos:
+        if ponto is None:
+            xs.append(np.nan)
+            ys.append(np.nan)
+            continue
+
+        x, y = ponto.get("x_m"), ponto.get("y_m")
+        if x is None or y is None:
+            xs.append(np.nan)
+            ys.append(np.nan)
+            continue
+        x, y = float(x), float(y)
+        if not np.isfinite(x) or not np.isfinite(y):
+            xs.append(np.nan)
+            ys.append(np.nan)
+            continue
+        if (
+            anterior is not None
+            and np.hypot(x - anterior[0], y - anterior[1]) > MAX_PASSO_TRAJETORIA_M
+        ):
+            xs.append(np.nan)
+            ys.append(np.nan)
+            continue
+
+        xs.append(x)
+        ys.append(y)
+        anterior = (x, y)
+    return xs, ys
+
+
 def plotar_historico(caminho_json):
     """Plota rota planejada e trajetórias registradas; retorna o PNG gerado."""
     caminho_json = Path(caminho_json)
@@ -27,8 +87,12 @@ def plotar_historico(caminho_json):
     if waypoints:
         wx = [float(ponto[0]) for ponto in waypoints]
         wy = [float(ponto[1]) for ponto in waypoints]
-        ax.plot(wx, wy, linestyle="--", marker="s", color="tab:orange",
-                label="Waypoints planejados", zorder=4)
+        rota_x = ([float(inicio["x_m"])] if inicio else []) + wx
+        rota_y = ([float(inicio["y_m"])] if inicio else []) + wy
+        ax.plot(rota_x, rota_y, linestyle="--", color="tab:orange",
+                label="Rota planejada", zorder=4)
+        ax.scatter(wx, wy, marker="s", color="tab:orange",
+                   label="Waypoints", zorder=4)
         for indice, (x, y) in enumerate(zip(wx, wy), start=1):
             ax.annotate(str(indice), (x, y), xytext=(5, 5),
                         textcoords="offset points", color="darkorange")
@@ -40,35 +104,45 @@ def plotar_historico(caminho_json):
         ("odometria", "Odometria", "tab:red", "-"),
     )
     for chave, rotulo, cor, estilo in estilos:
-        pontos = [amostra.get(chave) for amostra in amostras]
-        pontos = [p for p in pontos if p is not None]
-        if pontos:
-            ax.plot([p["x_m"] for p in pontos], [p["y_m"] for p in pontos],
-                    linestyle=estilo, color=cor, linewidth=1.5, label=rotulo)
+        pontos = _filtrar_saltos([amostra.get(chave) for amostra in amostras])
+        if any(p is not None for p in pontos):
+            xs, ys = _trajetoria_xy(pontos)
+            ax.plot(xs, ys, linestyle=estilo, color=cor, linewidth=1.5,
+                    label=rotulo)
 
-    camera = historico.get("medidas_camera", [])
+    camera = _filtrar_saltos(historico.get("medidas_camera", []))
     if camera:
         aceitas = [p for p in camera if p.get("passou_gate_ekf") is True]
         rejeitadas = [p for p in camera if p.get("passou_gate_ekf") is False]
         sem_gate = [p for p in camera if p.get("passou_gate_ekf") is None]
         if aceitas:
-            ax.scatter([p["x_m"] for p in aceitas], [p["y_m"] for p in aceitas],
+            xs, ys = _trajetoria_xy(aceitas)
+            ax.scatter(xs, ys,
                        s=12, alpha=0.45, color="tab:purple",
                        label="Câmera (passou gate EKF)")
         if rejeitadas:
-            ax.scatter([p["x_m"] for p in rejeitadas], [p["y_m"] for p in rejeitadas],
+            xs, ys = _trajetoria_xy(rejeitadas)
+            ax.scatter(xs, ys,
                        s=20, alpha=0.5, marker="x", color="gray",
                        label="Câmera (rejeitada pelo gate EKF)")
         if sem_gate:
-            ax.scatter([p["x_m"] for p in sem_gate], [p["y_m"] for p in sem_gate],
+            xs, ys = _trajetoria_xy(sem_gate)
+            ax.scatter(xs, ys,
                        s=12, alpha=0.45, color="tab:purple",
                        label="Câmera (missão sem EKF)")
 
     convergencias = historico.get("convergencias_waypoints", [])
-    finais = [
-        evento.get("ekf_estimado") or evento.get("odometria")
-        for evento in convergencias
-    ]
+    finais = []
+    for evento in convergencias:
+        pose = evento.get("ekf_estimado") or evento.get("odometria")
+        alvo = evento.get("alvo")
+        if pose is not None and alvo is not None:
+            distancia = np.hypot(
+                pose["x_m"] - alvo["x_m"], pose["y_m"] - alvo["y_m"]
+            )
+            if distancia > MAX_PASSO_TRAJETORIA_M:
+                continue
+        finais.append(pose)
     finais = [p for p in finais if p is not None]
     if finais:
         ax.scatter([p["x_m"] for p in finais], [p["y_m"] for p in finais],
@@ -102,6 +176,7 @@ def plotar_distancias_camera(caminho_json):
         and ponto.get("x_m") is not None
         and ponto.get("y_m") is not None
     ]
+    camera = _filtrar_saltos(camera)
     amostras = [
         amostra for amostra in historico.get("amostras", [])
         if amostra.get("timestamp_monotonic_s") is not None
@@ -133,14 +208,17 @@ def plotar_distancias_camera(caminho_json):
             and amostra[chave].get("x_m") is not None
             and amostra[chave].get("y_m") is not None
         ]
+        validas = _filtrar_saltos([
+            {**amostra, **amostra[chave]} for amostra in validas
+        ])
         if len(validas) < 2:
             continue
 
         tempos = np.asarray(
             [amostra["timestamp_monotonic_s"] for amostra in validas], dtype=float
         )
-        x_robo = np.asarray([amostra[chave]["x_m"] for amostra in validas], dtype=float)
-        y_robo = np.asarray([amostra[chave]["y_m"] for amostra in validas], dtype=float)
+        x_robo = np.asarray([amostra["x_m"] for amostra in validas], dtype=float)
+        y_robo = np.asarray([amostra["y_m"] for amostra in validas], dtype=float)
         tempos, indices_unicos = np.unique(tempos, return_index=True)
         x_robo = x_robo[indices_unicos]
         y_robo = y_robo[indices_unicos]
@@ -206,6 +284,7 @@ def plotar_componentes_pose_tempo(caminho_json):
     ]
     if camera:
         camera.sort(key=lambda ponto: ponto["timestamp_monotonic_s"])
+        camera = _filtrar_saltos(camera)
         series.append((
             "Câmera", "tab:green", "-",
             np.asarray([p["timestamp_monotonic_s"] for p in camera], dtype=float),
@@ -230,21 +309,24 @@ def plotar_componentes_pose_tempo(caminho_json):
                     for campo in ("x_m", "y_m"))
             and ("theta_rad" in amostra[chave] or "theta_deg" in amostra[chave])
         ]
+        validas = _filtrar_saltos([
+            {**amostra, **amostra[chave]} for amostra in validas
+        ])
         if not validas:
             continue
 
         tempos = np.asarray(
             [amostra["timestamp_monotonic_s"] for amostra in validas], dtype=float
         )
-        x = np.asarray([amostra[chave]["x_m"] for amostra in validas], dtype=float)
-        y = np.asarray([amostra[chave]["y_m"] for amostra in validas], dtype=float)
-        if "theta_rad" in validas[0][chave]:
+        x = np.asarray([amostra["x_m"] for amostra in validas], dtype=float)
+        y = np.asarray([amostra["y_m"] for amostra in validas], dtype=float)
+        if "theta_rad" in validas[0]:
             theta = np.degrees(np.unwrap(np.asarray(
-                [amostra[chave]["theta_rad"] for amostra in validas], dtype=float
+                [amostra["theta_rad"] for amostra in validas], dtype=float
             )))
         else:
             theta = np.degrees(np.unwrap(np.radians(np.asarray(
-                [amostra[chave]["theta_deg"] for amostra in validas], dtype=float
+                [amostra["theta_deg"] for amostra in validas], dtype=float
             ))))
 
         series.append((rotulo, cor, estilo, tempos, x, y, theta))
@@ -305,13 +387,18 @@ def plotar_incerteza_ekf(caminho_json):
         and amostra.get("ekf_estimado") is not None
         and amostra.get("P_estimado") is not None
     ]
+    amostras = _filtrar_saltos([
+        {**amostra, **amostra["ekf_estimado"]}
+        for amostra in amostras
+        if amostra.get("ekf_estimado") is not None
+    ])
     amostras.sort(key=lambda amostra: amostra["timestamp_monotonic_s"])
     if not amostras:
         return None
 
     validas = []
     for amostra in amostras:
-        matriz_p = np.asarray(amostra["P_estimado"], dtype=float)
+        matriz_p = np.asarray(amostra.get("P_estimado"), dtype=float)
         if matriz_p.shape == (3, 3):
             validas.append((amostra, matriz_p))
     if not validas:

@@ -74,18 +74,7 @@ class EKFCamera:
 
         self.sigma_x = sigma_x
         self.sigma_y = sigma_y
-        # ---- H, V, R (constantes) -------------------------------------
-        self.use_heading = sigma_theta is not None
-        if self.use_heading:
-            print("A")
-            self.H = np.eye(3)
-            self.R = np.diag([sigma_x**2, sigma_y**2, sigma_theta**2])
-        else:
-            print("B")
-            self.H = np.eye(3)[:2]
-            self.R = np.diag([sigma_x**2, sigma_y**2])
-        # medida = H x + v  ->  dh/dv = I
-        self.V = np.eye(self.H.shape[0])
+        self.configure_heading_measurement(sigma_theta)
 
         self.mu = None            # x̂ (None até inicializar)
         self.Sigma = None         # P
@@ -113,6 +102,16 @@ class EKFCamera:
         self.Sigma_pred = None
         self._t_last = None
 
+    def configure_heading_measurement(self, sigma_theta=None):
+        """Configura a correção da câmera para posição ou pose completa."""
+        self.use_heading = sigma_theta is not None
+        self.H = np.eye(3) if self.use_heading else np.eye(3)[:2]
+        self.V = np.eye(self.H.shape[0])
+        variancias = [self.sigma_x**2, self.sigma_y**2]
+        if self.use_heading:
+            variancias.append(sigma_theta**2)
+        self.R = np.diag(variancias)
+
     @property
     def pose(self):
         x, y, th = self.mu
@@ -127,11 +126,17 @@ class EKFCamera:
         return p[0] / p[2], p[1] / p[2]
 
     def _parse_z(self, z):
-        z = np.array(z, dtype=float)
+        z = np.asarray(z, dtype=float).reshape(-1)
         if self.use_heading:
+            if z.size != 3:
+                raise ValueError("A medida deve conter x, y e theta.")
             if self.degrees:
                 z[2] = np.deg2rad(z[2])
             z[2] = wrap_angle(z[2])
+        else:
+            if z.size not in (2, 3):
+                raise ValueError("A medida deve conter x e y, com theta opcional.")
+            z = z[:2]
         return z
 
     # ------------------------------------------------------------------

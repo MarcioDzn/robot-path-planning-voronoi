@@ -72,10 +72,13 @@ class _RobotClient:
         self._keepalive_stop = threading.Event()
 
         self.pose = {"x": 0.0, "y": 0.0, "th": 0.0}
+        self._pose_reset_pending = False
+        self._pose_reset_target = None
         self.telemetry = {"v": 0.0, "w": 0.0}
         self.ref = {"v": 0.0, "w": 0.0}
         self.ref_active = False
         self.odom_count = 0
+        self.odom_rejects = 0
 
     def start(self):
         self._running = True
@@ -139,6 +142,17 @@ class _RobotClient:
             except (ValueError, IndexError):
                 return
             with self._lock:
+                px, py = self.pose["x"], self.pose["y"]
+                if self._pose_reset_pending:
+                    tx, ty = self._pose_reset_target
+                    salto = math.hypot(x - tx, y - ty)
+                else:
+                    salto = math.hypot(x - px, y - py)
+                if salto > 0.5:
+                    self.odom_rejects += 1
+                    return
+                self._pose_reset_pending = False
+                self._pose_reset_target = None
                 self.pose.update(x=x, y=y, th=th)
                 self.telemetry.update(v=v, w=w)
                 self.odom_count += 1
@@ -156,6 +170,9 @@ class _RobotClient:
         self._send("<P>")
 
     def set_pose(self, x, y, th_deg):
+        with self._lock:
+            self._pose_reset_pending = True
+            self._pose_reset_target = (float(x), float(y))
         self._send(f"<Z,{float(x):.4f},{float(y):.4f},{float(th_deg):.2f}>")
 
     def get_state(self):

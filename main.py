@@ -37,7 +37,7 @@ IMAGEM_PROCESSAMENTO = "novo/ang3.png"
 LADO_QUADRADO_M = 3 / 100
 ORIGEM_PIXELS = (50, 480)
 INICIO_M = (-30.0 / 100, 23.0 / 100)
-OBJETIVO_M = (1.5,0) #(-55.0 / 100, 0.0 / 100)
+OBJETIVO_M = (1.2,-0.15) #(-55.0 / 100, 0.0 / 100)
 RAIO_ROBO_M = 12.5 / 100
 
 ENVIAR_PARA_ROBO = True
@@ -553,7 +553,7 @@ def processar_frame(frame_bruto, calibracao, caminho_real):
         caminho_m = np.empty((0, 2))
         waypoints_formatados = []
     else:
-        caminho_px = simplificar_caminho(np.array(caminho_px), max_pontos=6)
+        caminho_px = simplificar_caminho(np.array(caminho_px), max_pontos=11)
         
         caminho_m = np.array(
             [calibracao.pixel_para_m(x, y, ORIGEM_PIXELS) for x, y in caminho_px],
@@ -611,17 +611,17 @@ def processar_frame(frame_bruto, calibracao, caminho_real):
     x_px, y_px = referencia_angulo_px
     x_yel_m, y_yel_m = calibracao.pixel_para_m(x_px, y_px, ORIGEM_PIXELS)
 
-    # centro_px = (int(round(x_px)), int(round(y_px)))
-    # cv2.circle(frame, centro_px, 6, (255, 230, 40), -1)
-    # cv2.putText(
-    #     frame,
-    #     f"({x_yel_m:.2f}, {y_yel_m:.2f}) m",
-    #     (centro_px[0] + 10, centro_px[1] - 10),
-    #     cv2.FONT_HERSHEY_SIMPLEX,
-    #     0.6,
-    #     (255, 230, 40),
-    #     2,
-    # )
+    centro_px = (int(round(x_px)), int(round(y_px)))
+    cv2.circle(frame, centro_px, 6, (255, 230, 40), -1)
+    cv2.putText(
+        frame,
+        f"({x_yel_m:.2f}, {y_yel_m:.2f}) m",
+        (centro_px[0] + 10, centro_px[1] - 10),
+        cv2.FONT_HERSHEY_SIMPLEX,
+        0.6,
+        (255, 230, 40),
+        2,
+    )
 
     # print("val",y_yel_m-y_red_m,x_yel_m-x_red_m)
     delta_x = x_red_m - x_yel_m
@@ -633,7 +633,7 @@ def processar_frame(frame_bruto, calibracao, caminho_real):
         fusao.atualizar_camera(x_red_m, y_red_m, theta_rad)
 
 
-    print("ANGULO:", theta_rad, theta)
+    # print("ANGULO:", theta_rad, theta)
 
     tecla = cv2.waitKey(1) & 0xFF
     real_path = None
