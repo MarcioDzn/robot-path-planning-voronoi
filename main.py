@@ -25,6 +25,7 @@ from plotar_historico import (
     plotar_componentes_pose_tempo,
     plotar_distancias_camera,
     plotar_historico,
+    plotar_incerteza_ekf,
 )
 import RF_posicao_rv as rv
 import RF_postura_rv as rvp
@@ -249,6 +250,14 @@ def enviar_missao_robo(
                         print(f"Gráfico temporal da pose salvo em: {caminho_pose_tempo}")
                 except Exception as erro:
                     print(f"Não foi possível gerar o gráfico temporal da pose: {erro}")
+                try:
+                    caminho_incerteza = plotar_incerteza_ekf(caminho_historico)
+                    if caminho_incerteza is None:
+                        print("Gráfico de incerteza não gerado: missão sem EKF ou sem covariância.")
+                    else:
+                        print(f"Gráfico de incerteza salvo em: {caminho_incerteza}")
+                except Exception as erro:
+                    print(f"Não foi possível gerar o gráfico de incerteza: {erro}")
 
 def enviar_missao_robo_SEM_EKF(
     ponto_robo,
@@ -297,6 +306,14 @@ def enviar_missao_robo_SEM_EKF(
                         print(f"Gráfico temporal da pose salvo em: {caminho_pose_tempo}")
                 except Exception as erro:
                     print(f"Não foi possível gerar o gráfico temporal da pose: {erro}")
+                try:
+                    caminho_incerteza = plotar_incerteza_ekf(caminho_historico)
+                    if caminho_incerteza is None:
+                        print("Gráfico de incerteza não gerado: missão sem EKF ou sem covariância.")
+                    else:
+                        print(f"Gráfico de incerteza salvo em: {caminho_incerteza}")
+                except Exception as erro:
+                    print(f"Não foi possível gerar o gráfico de incerteza: {erro}")
 
 def enviar_missao_robo_postura(
     ponto_robo,
@@ -348,6 +365,14 @@ def enviar_missao_robo_postura(
                         print(f"Gráfico temporal da pose salvo em: {caminho_pose_tempo}")
                 except Exception as erro:
                     print(f"Não foi possível gerar o gráfico temporal da pose: {erro}")
+                try:
+                    caminho_incerteza = plotar_incerteza_ekf(caminho_historico)
+                    if caminho_incerteza is None:
+                        print("Gráfico de incerteza não gerado: missão sem EKF ou sem covariância.")
+                    else:
+                        print(f"Gráfico de incerteza salvo em: {caminho_incerteza}")
+                except Exception as erro:
+                    print(f"Não foi possível gerar o gráfico de incerteza: {erro}")
 
 def enviar_missao_robo_postura_SEM_EKF(
     ponto_robo,
@@ -396,6 +421,14 @@ def enviar_missao_robo_postura_SEM_EKF(
                         print(f"Gráfico temporal da pose salvo em: {caminho_pose_tempo}")
                 except Exception as erro:
                     print(f"Não foi possível gerar o gráfico temporal da pose: {erro}")
+                try:
+                    caminho_incerteza = plotar_incerteza_ekf(caminho_historico)
+                    if caminho_incerteza is None:
+                        print("Gráfico de incerteza não gerado: missão sem EKF ou sem covariância.")
+                    else:
+                        print(f"Gráfico de incerteza salvo em: {caminho_incerteza}")
+                except Exception as erro:
+                    print(f"Não foi possível gerar o gráfico de incerteza: {erro}")
 
 
 
