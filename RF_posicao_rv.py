@@ -245,7 +245,7 @@ def controlador_posicao(x, y, th_rad, xd, yd):
 #  API DE ALTO NÍVEL
 # =============================================================================
 _robot = None
-_pose_provider = None   # função (v, w) -> (x, y, th_rad)
+_pose_provider = None   # função (v, w, odometria) -> (x, y, th_rad)
 
 
 def set_pose_provider(fn):
@@ -341,7 +341,7 @@ def ir_para(xd, yd, th_d_deg=None, timeout=30.0, verbose=True):
         # 1) pose actual
         p, tel = _robot.get_state()
         if _pose_provider is not None:
-            x, y, th = _pose_provider(tel["v"], tel["w"])
+            x, y, th = _pose_provider(tel["v"], tel["w"], p)
         else:
             x, y, th = p["x"], p["y"], math.radians(p["th"])
 

@@ -1,7 +1,10 @@
 from kalman import EKFCamera
 import math
+import json
 import threading
+import time
 import numpy as np
+from pathlib import Path
 
 
 class FusaoPose:
@@ -17,6 +20,29 @@ class FusaoPose:
             degrees=False,
         )
         self._z = None
+        self.historico = {"waypoints": [], "amostras": []}
+
+    def iniciar_historico(self, waypoints):
+        """Inicia o histórico para uma missão, guardando a rota uma vez."""
+        with self.lock:
+            self.historico = {
+                "waypoints": [[float(valor) for valor in ponto] for ponto in waypoints],
+                "amostras": [],
+            }
+
+    def salvar_historico(self, caminho=None):
+        """Salva uma cópia consistente do histórico em JSON."""
+        if caminho is None:
+            nome = time.strftime("historico_ekf_%Y%m%d_%H%M%S.json")
+            caminho = Path(nome)
+        else:
+            caminho = Path(caminho)
+
+        with self.lock:
+            conteudo = json.dumps(self.historico, ensure_ascii=False, indent=2)
+
+        caminho.write_text(conteudo, encoding="utf-8")
+        return caminho
 
     def iniciar(self, x, y, theta_rad, sigma_theta):
         ekf=self.ekf
@@ -53,11 +79,41 @@ class FusaoPose:
                 float(theta_rad)
             )
 
-    def pose(self, v, w):
+    def pose(self, v, w, odometria=None):
         """Chamada pelo controle: predição com (v, w) + correção se houver medida nova."""
         with self.lock:
             z, self._z = self._z, None
             self.ekf.step(u=(v, w), z=z)
             p = self.ekf.pose
+
+            mu_pred = self.ekf.mu_pred
+            sigma_pred = self.ekf.Sigma_pred
+            amostra = {
+                "timestamp_monotonic_s": time.perf_counter(),
+                "ekf_predito": (
+                    None if mu_pred is None else {
+                        "x_m": float(mu_pred[0]),
+                        "y_m": float(mu_pred[1]),
+                        "theta_rad": float(mu_pred[2]),
+                    }
+                ),
+                "ekf_estimado": {
+                    "x_m": p["x"],
+                    "y_m": p["y"],
+                    "theta_rad": p["th_rad"],
+                },
+                "odometria": (
+                    None if odometria is None else {
+                        "x_m": float(odometria["x"]),
+                        "y_m": float(odometria["y"]),
+                        "theta_deg": float(odometria["th"]),
+                    }
+                ),
+                "P_predito": (
+                    None if sigma_pred is None else sigma_pred.copy().tolist()
+                ),
+                "P_estimado": self.ekf.Sigma.copy().tolist(),
+            }
+            self.historico["amostras"].append(amostra)
         return p["x"], p["y"], p["th_rad"]
 

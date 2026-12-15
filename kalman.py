@@ -89,6 +89,12 @@ class EKFCamera:
 
         self.mu = None            # x̂ (None até inicializar)
         self.Sigma = None         # P
+
+
+        self.mu_pred = None
+        self.Sigma_pred = None  
+
+
         self.likelihood = 1.0     # p(z) da última correção
         self._t_last = None
 
@@ -103,6 +109,8 @@ class EKFCamera:
         # incerteza inicial: 5 cm em x e y, 5 graus em theta
         self.Sigma = (np.diag([0.05**2, 0.05**2, np.deg2rad(5)**2])
                       if P0 is None else np.asarray(P0, dtype=float))
+        self.mu_pred = None
+        self.Sigma_pred = None
         self._t_last = None
 
     @property
@@ -168,6 +176,9 @@ class EKFCamera:
         self.mu = self.f(self.mu, u, dt)
         self.Sigma = A @ self.Sigma @ A.T + W @ Q @ W.T
 
+        self.mu_pred = self.mu.copy()
+        self.Sigma_pred = self.Sigma.copy()
+
     # ------------------------------------------------------------------
     # MEASUREMENT UPDATE (2.16), (2.17) e (2.18)
     # ------------------------------------------------------------------
@@ -221,6 +232,7 @@ class EKFCamera:
             return self.pose
 
         self.predict(u, dt)
+
         if z is not None:
             self.correct(z)
         else:

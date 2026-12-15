@@ -375,7 +375,7 @@ def ir_para_postura(xd, yd, thd_deg, timeout=30.0, verbose=True):
         # 1) pose actual
         p, tel = _robot.get_state()
         if _pose_provider is not None:
-            x, y, th = _pose_provider(tel["v"], tel["w"])
+            x, y, th = _pose_provider(tel["v"], tel["w"], p)
         else:
             x, y, th = p["x"], p["y"], math.radians(p["th"])
 

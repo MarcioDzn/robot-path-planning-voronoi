@@ -205,6 +205,7 @@ def enviar_missao_robo(
         rv.set_new_pose(ponto_robo)
         rv.estado()
         fusao.iniciar(ponto_robo[0], ponto_robo[1], math.radians(ponto_robo[2]), None)
+        fusao.iniciar_historico(waypoints_formatados)
         
         rv.set_pose_provider(fusao.pose)
         rv.estado()
@@ -212,8 +213,14 @@ def enviar_missao_robo(
 
     finally:
         rv.set_pose_provider(None)
-        rv.parar()
-        rv.fechar()
+        try:
+            rv.parar()
+        finally:
+            try:
+                rv.fechar()
+            finally:
+                caminho_historico = fusao.salvar_historico()
+                print(f"Histórico salvo em: {caminho_historico}")
 
 def enviar_missao_robo_SEM_EKF(
     ponto_robo,
@@ -242,6 +249,7 @@ def enviar_missao_robo_postura(
         rvp.set_new_pose(ponto_robo)
         rvp.estado()
         fusao.iniciar(ponto_robo[0], ponto_robo[1], math.radians(ponto_robo[2]), np.deg2rad(1))
+        fusao.iniciar_historico(waypoints_formatados)
         
         rvp.set_pose_provider(fusao.pose)
         rvp.estado()
@@ -249,8 +257,14 @@ def enviar_missao_robo_postura(
 
     finally:
         rvp.set_pose_provider(None)
-        rvp.parar()
-        rvp.fechar()
+        try:
+            rvp.parar()
+        finally:
+            try:
+                rvp.fechar()
+            finally:
+                caminho_historico = fusao.salvar_historico()
+                print(f"Histórico salvo em: {caminho_historico}")
 
 def enviar_missao_robo_postura_SEM_EKF(
     ponto_robo,
