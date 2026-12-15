@@ -246,12 +246,19 @@ def controlador_posicao(x, y, th_rad, xd, yd):
 # =============================================================================
 _robot = None
 _pose_provider = None   # função (v, w, odometria) -> (x, y, th_rad)
+_convergence_callback = None
 
 
 def set_pose_provider(fn):
     """Define de onde o controlador lê a pose (ex.: EKF). None = odometria pura."""
     global _pose_provider
     _pose_provider = fn
+
+
+def set_convergence_callback(fn):
+    """Define uma função chamada quando um waypoint converge."""
+    global _convergence_callback
+    _convergence_callback = fn
 
 def iniciar(port="COM14", baud=115200):
     global _robot, _fase_atual
@@ -313,7 +320,8 @@ def parar():
 # =============================================================================
 #  LOOP DE CONTROLE
 # =============================================================================
-def ir_para(xd, yd, th_d_deg=None, timeout=30.0, verbose=True):
+def ir_para(xd, yd, th_d_deg=None, timeout=30.0, verbose=True,
+            waypoint_index=None):
     """
     Controlador de Posição (Referência Variável).
 
@@ -376,6 +384,11 @@ def ir_para(xd, yd, th_d_deg=None, timeout=30.0, verbose=True):
 
         # 6) sai?
         if convergiu:
+            if _convergence_callback is not None:
+                alvo = {"x_m": float(xd), "y_m": float(yd)}
+                if th_d_deg is not None:
+                    alvo["theta_deg"] = float(th_d_deg)
+                _convergence_callback(waypoint_index, alvo)
             _robot.stop_motion()
             print(f"  ✓ Convergiu em {time.time() - t0:.2f}s ({it} iterações)")
             estado()
@@ -404,10 +417,13 @@ def executar_trajetoria(pontos, timeout_por_ponto=20.0):
     for i, pt in enumerate(pontos, 1):
         print(f"\n--- Waypoint {i}/{len(pontos)} ---")
         if len(pt) == 2:
-            ok = ir_para(pt[0], pt[1], timeout=timeout_por_ponto)
+            ok = ir_para(
+                pt[0], pt[1], timeout=timeout_por_ponto,
+                waypoint_index=i,
+            )
         else:
             ok = ir_para(pt[0], pt[1], th_d_deg=pt[2],
-                         timeout=timeout_por_ponto)
+                         timeout=timeout_por_ponto, waypoint_index=i)
         if not ok:
             print(f"Waypoint {i} falhou. Abortando.")
             return False

@@ -208,11 +208,13 @@ def enviar_missao_robo(
         fusao.iniciar_historico(waypoints_formatados)
         
         rv.set_pose_provider(fusao.pose)
+        rv.set_convergence_callback(fusao.registrar_convergencia_waypoint)
         rv.estado()
         rv.executar_trajetoria(waypoints_formatados, timeout_por_ponto=40.0)
 
     finally:
         rv.set_pose_provider(None)
+        rv.set_convergence_callback(None)
         try:
             rv.parar()
         finally:
@@ -252,11 +254,13 @@ def enviar_missao_robo_postura(
         fusao.iniciar_historico(waypoints_formatados)
         
         rvp.set_pose_provider(fusao.pose)
+        rvp.set_convergence_callback(fusao.registrar_convergencia_waypoint)
         rvp.estado()
         rvp.executar_trajetoria(waypoints_formatados, timeout_por_ponto=40.0)
 
     finally:
         rvp.set_pose_provider(None)
+        rvp.set_convergence_callback(None)
         try:
             rvp.parar()
         finally:

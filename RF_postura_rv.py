@@ -280,12 +280,20 @@ def controlador_postura(x, y, th_rad, xd, yd, thd_rad):
 #  API DE ALTO NÍVEL
 # =============================================================================
 _robot = None
+_pose_provider = None
+_convergence_callback = None
 
 
 def set_pose_provider(fn):
     """Define de onde o controlador lê a pose (ex.: EKF). None = odometria pura."""
     global _pose_provider
     _pose_provider = fn
+
+
+def set_convergence_callback(fn):
+    """Define uma função chamada quando um waypoint converge."""
+    global _convergence_callback
+    _convergence_callback = fn
     
 def iniciar(port="COM14", baud=115200):
     global _robot, _fase_atual
@@ -347,7 +355,8 @@ def parar():
 # =============================================================================
 #  LOOP DE CONTROLE — POSTURA
 # =============================================================================
-def ir_para_postura(xd, yd, thd_deg, timeout=30.0, verbose=True):
+def ir_para_postura(xd, yd, thd_deg, timeout=30.0, verbose=True,
+                    waypoint_index=None):
     """
     Controlador de POSTURA por Referência Variável.
 
@@ -403,6 +412,12 @@ def ir_para_postura(xd, yd, thd_deg, timeout=30.0, verbose=True):
 
         # 6) sai?
         if convergiu:
+            if _convergence_callback is not None:
+                _convergence_callback(waypoint_index, {
+                    "x_m": float(xd),
+                    "y_m": float(yd),
+                    "theta_deg": float(thd_deg),
+                })
             _robot.stop_motion()
             print(f"  ✓ Convergiu em {time.time() - t0:.2f}s ({it} iterações)")
             estado()
@@ -430,7 +445,10 @@ def executar_trajetoria(pontos, timeout_por_ponto=20.0):
     print(f"\n=== Trajetória com {len(pontos)} waypoints ===")
     for i, pt in enumerate(pontos, 1):
         print(f"\n--- Waypoint {i}/{len(pontos)} ---")
-        ok = ir_para_postura(pt[0], pt[1], pt[2], timeout=timeout_por_ponto)
+        ok = ir_para_postura(
+            pt[0], pt[1], pt[2], timeout=timeout_por_ponto,
+            waypoint_index=i,
+        )
         if not ok:
             print(f"Waypoint {i} falhou. Abortando.")
             return False

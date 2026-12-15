@@ -20,7 +20,13 @@ class FusaoPose:
             degrees=False,
         )
         self._z = None
-        self.historico = {"waypoints": [], "amostras": []}
+        self._camera_latest = None
+        self._ultima_odometria = None
+        self.historico = {
+            "waypoints": [],
+            "amostras": [],
+            "convergencias_waypoints": [],
+        }
 
     def iniciar_historico(self, waypoints):
         """Inicia o histórico para uma missão, guardando a rota uma vez."""
@@ -28,6 +34,7 @@ class FusaoPose:
             self.historico = {
                 "waypoints": [[float(valor) for valor in ponto] for ponto in waypoints],
                 "amostras": [],
+                "convergencias_waypoints": [],
             }
 
     def salvar_historico(self, caminho=None):
@@ -61,6 +68,13 @@ class FusaoPose:
         x, y em metros e theta em radianos.
         """
         with self.lock:
+            self._camera_latest = {
+                "timestamp_monotonic_s": time.perf_counter(),
+                "x_m": float(x),
+                "y_m": float(y),
+                "theta_rad": float(theta_rad),
+            }
+
             if self.ekf.mu is None:
                 return
 
@@ -85,6 +99,13 @@ class FusaoPose:
             z, self._z = self._z, None
             self.ekf.step(u=(v, w), z=z)
             p = self.ekf.pose
+            self._ultima_odometria = (
+                None if odometria is None else {
+                    "x_m": float(odometria["x"]),
+                    "y_m": float(odometria["y"]),
+                    "theta_deg": float(odometria["th"]),
+                }
+            )
 
             mu_pred = self.ekf.mu_pred
             sigma_pred = self.ekf.Sigma_pred
@@ -103,11 +124,8 @@ class FusaoPose:
                     "theta_rad": p["th_rad"],
                 },
                 "odometria": (
-                    None if odometria is None else {
-                        "x_m": float(odometria["x"]),
-                        "y_m": float(odometria["y"]),
-                        "theta_deg": float(odometria["th"]),
-                    }
+                    None if self._ultima_odometria is None
+                    else self._ultima_odometria.copy()
                 ),
                 "P_predito": (
                     None if sigma_pred is None else sigma_pred.copy().tolist()
@@ -116,4 +134,35 @@ class FusaoPose:
             }
             self.historico["amostras"].append(amostra)
         return p["x"], p["y"], p["th_rad"]
+
+    def registrar_convergencia_waypoint(self, indice, alvo):
+        """Registra estados sincronizados no ciclo em que o controle converge."""
+        with self.lock:
+            pose = self.ekf.pose
+            mu_pred = self.ekf.mu_pred
+            self.historico["convergencias_waypoints"].append({
+                "timestamp_monotonic_s": time.perf_counter(),
+                "indice_waypoint": indice,
+                "alvo": dict(alvo),
+                "camera_ponto_vermelho": (
+                    None if self._camera_latest is None
+                    else self._camera_latest.copy()
+                ),
+                "ekf_predito": (
+                    None if mu_pred is None else {
+                        "x_m": float(mu_pred[0]),
+                        "y_m": float(mu_pred[1]),
+                        "theta_rad": float(mu_pred[2]),
+                    }
+                ),
+                "ekf_estimado": {
+                    "x_m": pose["x"],
+                    "y_m": pose["y"],
+                    "theta_rad": pose["th_rad"],
+                },
+                "odometria": (
+                    None if self._ultima_odometria is None
+                    else self._ultima_odometria.copy()
+                ),
+            })
 
