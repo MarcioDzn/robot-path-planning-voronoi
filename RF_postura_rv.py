@@ -374,9 +374,10 @@ def ir_para_postura(xd, yd, thd_deg, timeout=30.0, verbose=True):
     while True:
         # 1) pose actual
         p, tel = _robot.get_state()
-        x  = p["x"]
-        y  = p["y"]
-        th = math.radians(p["th"])
+        if _pose_provider is not None:
+            x, y, th = _pose_provider(tel["v"], tel["w"])
+        else:
+            x, y, th = p["x"], p["y"], math.radians(p["th"])
 
         # 2) controle
         v, w, fase = controlador_postura(x, y, th, xd, yd, thd_rad)

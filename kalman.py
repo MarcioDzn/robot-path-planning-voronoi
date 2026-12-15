@@ -72,6 +72,8 @@ class EKFCamera:
         self.homography = (None if homography is None
                            else np.asarray(homography, float))
 
+        self.sigma_x = sigma_x
+        self.sigma_y = sigma_y
         # ---- H, V, R (constantes) -------------------------------------
         self.use_heading = sigma_theta is not None
         if self.use_heading:

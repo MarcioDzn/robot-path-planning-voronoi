@@ -18,7 +18,13 @@ class FusaoPose:
         )
         self._z = None
 
-    def iniciar(self, x, y, theta_rad):
+    def iniciar(self, x, y, theta_rad, sigma_theta):
+        ekf=self.ekf
+        if sigma_theta is not None:
+            ekf.R = np.diag([ekf.sigma_x**2, ekf.sigma_y**2, sigma_theta**2])
+        else:
+            ekf.R = np.diag([ekf.sigma_x**2, ekf.sigma_y**2])
+            
         with self.lock:
             self.ekf.reset(x, y, theta_rad)
             self._z = None

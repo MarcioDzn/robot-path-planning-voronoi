@@ -204,7 +204,7 @@ def enviar_missao_robo(
     try:
         rv.set_new_pose(ponto_robo)
         rv.estado()
-        fusao.iniciar(ponto_robo[0], ponto_robo[1], math.radians(ponto_robo[2]))
+        fusao.iniciar(ponto_robo[0], ponto_robo[1], math.radians(ponto_robo[2]), None)
         
         rv.set_pose_provider(fusao.pose)
         rv.estado()
@@ -241,7 +241,7 @@ def enviar_missao_robo_postura(
     try:
         rvp.set_new_pose(ponto_robo)
         rvp.estado()
-        fusao.iniciar(ponto_robo[0], ponto_robo[1], math.radians(ponto_robo[2]))
+        fusao.iniciar(ponto_robo[0], ponto_robo[1], math.radians(ponto_robo[2]), np.deg2rad(1))
         
         rvp.set_pose_provider(fusao.pose)
         rvp.estado()
