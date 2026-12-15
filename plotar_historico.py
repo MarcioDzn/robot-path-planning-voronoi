@@ -189,3 +189,100 @@ def plotar_distancias_camera(caminho_json):
     fig.savefig(caminho_png, dpi=160)
     plt.close(fig)
     return caminho_png
+
+
+def plotar_componentes_pose_tempo(caminho_json):
+    """Compara x, y e orientação da câmera, EKF e odometria ao longo do tempo."""
+    caminho_json = Path(caminho_json)
+    with caminho_json.open(encoding="utf-8") as arquivo:
+        historico = json.load(arquivo)
+
+    series = []
+
+    camera = [
+        ponto for ponto in historico.get("medidas_camera", [])
+        if ponto.get("timestamp_monotonic_s") is not None
+        and all(ponto.get(chave) is not None for chave in ("x_m", "y_m", "theta_rad"))
+    ]
+    if camera:
+        camera.sort(key=lambda ponto: ponto["timestamp_monotonic_s"])
+        series.append((
+            "Câmera", "tab:green", "-",
+            np.asarray([p["timestamp_monotonic_s"] for p in camera], dtype=float),
+            np.asarray([p["x_m"] for p in camera], dtype=float),
+            np.asarray([p["y_m"] for p in camera], dtype=float),
+            np.degrees(np.unwrap(np.asarray([p["theta_rad"] for p in camera], dtype=float))),
+        ))
+
+    amostras = sorted(
+        [a for a in historico.get("amostras", [])
+         if a.get("timestamp_monotonic_s") is not None],
+        key=lambda amostra: amostra["timestamp_monotonic_s"],
+    )
+    for chave, rotulo, cor, estilo in (
+        ("ekf_estimado", "EKF", "tab:blue", "-"),
+        ("odometria", "Odometria", "tab:orange", "--"),
+    ):
+        validas = [
+            amostra for amostra in amostras
+            if amostra.get(chave) is not None
+            and all(amostra[chave].get(campo) is not None
+                    for campo in ("x_m", "y_m"))
+            and ("theta_rad" in amostra[chave] or "theta_deg" in amostra[chave])
+        ]
+        if not validas:
+            continue
+
+        tempos = np.asarray(
+            [amostra["timestamp_monotonic_s"] for amostra in validas], dtype=float
+        )
+        x = np.asarray([amostra[chave]["x_m"] for amostra in validas], dtype=float)
+        y = np.asarray([amostra[chave]["y_m"] for amostra in validas], dtype=float)
+        if "theta_rad" in validas[0][chave]:
+            theta = np.degrees(np.unwrap(np.asarray(
+                [amostra[chave]["theta_rad"] for amostra in validas], dtype=float
+            )))
+        else:
+            theta = np.degrees(np.unwrap(np.radians(np.asarray(
+                [amostra[chave]["theta_deg"] for amostra in validas], dtype=float
+            ))))
+        series.append((rotulo, cor, estilo, tempos, x, y, theta))
+
+    if not series:
+        return None
+
+    tempo_origem = min(serie[3][0] for serie in series)
+    fig, eixos = plt.subplots(3, 1, figsize=(11, 10), sharex=True)
+    componentes = (
+        (4, "x (m)"),
+        (5, "y (m)"),
+        (6, "Orientação $\\theta$ (graus, desembrulhada)"),
+    )
+    for eixo, (indice, rotulo_eixo) in zip(eixos, componentes):
+        for nome, cor, estilo, tempos, x, y, theta in series:
+            valores = (x, y, theta)[indice - 4]
+            eixo.plot(
+                tempos - tempo_origem,
+                valores,
+                color=cor,
+                linestyle=estilo,
+                marker="." if nome == "Câmera" else None,
+                markersize=3,
+                linewidth=1.1,
+                label=nome,
+            )
+        eixo.set_ylabel(rotulo_eixo)
+        eixo.grid(True, alpha=0.3)
+        eixo.legend(loc="best")
+
+    modo = historico.get("modo", "missão")
+    eixos[0].set_title(f"Componentes da pose ao longo do tempo ({modo})")
+    eixos[-1].set_xlabel("Tempo desde a primeira amostra (s)")
+    fig.tight_layout()
+
+    caminho_png = caminho_json.with_name(
+        f"{caminho_json.stem}_componentes_pose_tempo.png"
+    )
+    fig.savefig(caminho_png, dpi=160)
+    plt.close(fig)
+    return caminho_png
