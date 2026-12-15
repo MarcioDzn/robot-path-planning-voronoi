@@ -47,8 +47,9 @@ def plotar_historico(caminho_json):
 
     camera = historico.get("medidas_camera", [])
     if camera:
-        aceitas = [p for p in camera if p.get("passou_gate_ekf")]
-        rejeitadas = [p for p in camera if not p.get("passou_gate_ekf")]
+        aceitas = [p for p in camera if p.get("passou_gate_ekf") is True]
+        rejeitadas = [p for p in camera if p.get("passou_gate_ekf") is False]
+        sem_gate = [p for p in camera if p.get("passou_gate_ekf") is None]
         if aceitas:
             ax.scatter([p["x_m"] for p in aceitas], [p["y_m"] for p in aceitas],
                        s=12, alpha=0.45, color="tab:purple",
@@ -56,17 +57,25 @@ def plotar_historico(caminho_json):
         if rejeitadas:
             ax.scatter([p["x_m"] for p in rejeitadas], [p["y_m"] for p in rejeitadas],
                        s=20, alpha=0.5, marker="x", color="gray",
-                       label="Câmera (fora do gate / sem EKF)")
+                       label="Câmera (rejeitada pelo gate EKF)")
+        if sem_gate:
+            ax.scatter([p["x_m"] for p in sem_gate], [p["y_m"] for p in sem_gate],
+                       s=12, alpha=0.45, color="tab:purple",
+                       label="Câmera (missão sem EKF)")
 
     convergencias = historico.get("convergencias_waypoints", [])
-    finais = [evento.get("ekf_estimado") for evento in convergencias]
+    finais = [
+        evento.get("ekf_estimado") or evento.get("odometria")
+        for evento in convergencias
+    ]
     finais = [p for p in finais if p is not None]
     if finais:
         ax.scatter([p["x_m"] for p in finais], [p["y_m"] for p in finais],
                    marker="*", s=140, color="gold", edgecolors="black",
-                   label="EKF ao convergir", zorder=6)
+                   label="Posição ao convergir (EKF/odometria)", zorder=6)
 
-    ax.set_title("Trajetória do robô e waypoints")
+    modo = historico.get("modo", "missão")
+    ax.set_title(f"Trajetória do robô e waypoints ({modo})")
     ax.set_xlabel("x (m)")
     ax.set_ylabel("y (m)")
     ax.set_aspect("equal", adjustable="datalim")

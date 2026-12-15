@@ -282,6 +282,7 @@ def controlador_postura(x, y, th_rad, xd, yd, thd_rad):
 _robot = None
 _pose_provider = None
 _convergence_callback = None
+_sample_callback = None
 
 
 def set_pose_provider(fn):
@@ -294,6 +295,12 @@ def set_convergence_callback(fn):
     """Define uma função chamada quando um waypoint converge."""
     global _convergence_callback
     _convergence_callback = fn
+
+
+def set_sample_callback(fn):
+    """Define uma função para registrar a odometria em cada ciclo."""
+    global _sample_callback
+    _sample_callback = fn
     
 def iniciar(port="COM14", baud=115200):
     global _robot, _fase_atual
@@ -383,6 +390,8 @@ def ir_para_postura(xd, yd, thd_deg, timeout=30.0, verbose=True,
     while True:
         # 1) pose actual
         p, tel = _robot.get_state()
+        if _sample_callback is not None:
+            _sample_callback(p)
         if _pose_provider is not None:
             x, y, th = _pose_provider(tel["v"], tel["w"], p)
         else:

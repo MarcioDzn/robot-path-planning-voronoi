@@ -22,7 +22,9 @@ class FusaoPose:
         self._z = None
         self._camera_latest = None
         self._ultima_odometria = None
+        self._historico_com_ekf = True
         self.historico = {
+            "modo": "ekf",
             "inicio": None,
             "waypoints": [],
             "medidas_camera": [],
@@ -30,10 +32,11 @@ class FusaoPose:
             "convergencias_waypoints": [],
         }
 
-    def iniciar_historico(self, waypoints, inicio=None):
+    def iniciar_historico(self, waypoints, inicio=None, com_ekf=True):
         """Inicia o histórico da missão com a posição inicial e a rota."""
         with self.lock:
             self.historico = {
+                "modo": "ekf" if com_ekf else "sem_ekf",
                 "inicio": (
                     None if inicio is None else {
                         "x_m": float(inicio[0]),
@@ -45,13 +48,14 @@ class FusaoPose:
                 "amostras": [],
                 "convergencias_waypoints": [],
             }
+            self._historico_com_ekf = com_ekf
             self._camera_latest = None
             self._ultima_odometria = None
 
     def salvar_historico(self, caminho=None):
         """Salva uma cópia consistente do histórico em JSON."""
         if caminho is None:
-            nome = time.strftime("historico_ekf_%Y%m%d_%H%M%S.json")
+            nome = time.strftime("historico_trajetoria_%Y%m%d_%H%M%S.json")
             caminho = Path(nome)
         else:
             caminho = Path(caminho)
@@ -85,9 +89,12 @@ class FusaoPose:
                 "x_m": float(x),
                 "y_m": float(y),
                 "theta_rad": float(theta_rad),
-                "passou_gate_ekf": False,
+                "passou_gate_ekf": None if not self._historico_com_ekf else False,
             }
             self.historico["medidas_camera"].append(self._camera_latest.copy())
+
+            if not self._historico_com_ekf:
+                return
 
             if self.ekf.mu is None:
                 return
@@ -151,11 +158,29 @@ class FusaoPose:
             self.historico["amostras"].append(amostra)
         return p["x"], p["y"], p["th_rad"]
 
+    def registrar_amostra_sem_ekf(self, odometria):
+        """Registra a odometria em cada iteração de uma missão sem EKF."""
+        with self.lock:
+            odom = {
+                "x_m": float(odometria["x"]),
+                "y_m": float(odometria["y"]),
+                "theta_deg": float(odometria["th"]),
+            }
+            self._ultima_odometria = odom
+            self.historico["amostras"].append({
+                "timestamp_monotonic_s": time.perf_counter(),
+                "ekf_predito": None,
+                "ekf_estimado": None,
+                "odometria": odom.copy(),
+                "P_predito": None,
+                "P_estimado": None,
+            })
+
     def registrar_convergencia_waypoint(self, indice, alvo):
         """Registra estados sincronizados no ciclo em que o controle converge."""
         with self.lock:
-            pose = self.ekf.pose
-            mu_pred = self.ekf.mu_pred
+            pose = self.ekf.pose if self._historico_com_ekf else None
+            mu_pred = self.ekf.mu_pred if self._historico_com_ekf else None
             self.historico["convergencias_waypoints"].append({
                 "timestamp_monotonic_s": time.perf_counter(),
                 "indice_waypoint": indice,
@@ -175,7 +200,7 @@ class FusaoPose:
                     "x_m": pose["x"],
                     "y_m": pose["y"],
                     "theta_rad": pose["th_rad"],
-                },
+                } if pose is not None else None,
                 "odometria": (
                     None if self._ultima_odometria is None
                     else self._ultima_odometria.copy()

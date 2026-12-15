@@ -240,11 +240,27 @@ def enviar_missao_robo_SEM_EKF(
     try:
         rv.set_new_pose(ponto_robo)
         rv.estado()
+        fusao.iniciar_historico(waypoints_formatados, ponto_robo, com_ekf=False)
+        rv.set_sample_callback(fusao.registrar_amostra_sem_ekf)
+        rv.set_convergence_callback(fusao.registrar_convergencia_waypoint)
         rv.executar_trajetoria(waypoints_formatados, timeout_por_ponto=40.0)
 
     finally:
-        rv.parar()
-        rv.fechar()
+        rv.set_sample_callback(None)
+        rv.set_convergence_callback(None)
+        try:
+            rv.parar()
+        finally:
+            try:
+                rv.fechar()
+            finally:
+                caminho_historico = fusao.salvar_historico()
+                print(f"Histórico salvo em: {caminho_historico}")
+                try:
+                    caminho_grafico = plotar_historico(caminho_historico)
+                    print(f"Gráfico salvo em: {caminho_grafico}")
+                except Exception as erro:
+                    print(f"Não foi possível gerar o gráfico: {erro}")
 
 def enviar_missao_robo_postura(
     ponto_robo,
@@ -291,11 +307,27 @@ def enviar_missao_robo_postura_SEM_EKF(
     try:
         rvp.set_new_pose(ponto_robo)
         rvp.estado()
+        fusao.iniciar_historico(waypoints_formatados, ponto_robo, com_ekf=False)
+        rvp.set_sample_callback(fusao.registrar_amostra_sem_ekf)
+        rvp.set_convergence_callback(fusao.registrar_convergencia_waypoint)
         rvp.executar_trajetoria(waypoints_formatados, timeout_por_ponto=40.0)
 
     finally:
-        rvp.parar()
-        rvp.fechar()
+        rvp.set_sample_callback(None)
+        rvp.set_convergence_callback(None)
+        try:
+            rvp.parar()
+        finally:
+            try:
+                rvp.fechar()
+            finally:
+                caminho_historico = fusao.salvar_historico()
+                print(f"Histórico salvo em: {caminho_historico}")
+                try:
+                    caminho_grafico = plotar_historico(caminho_historico)
+                    print(f"Gráfico salvo em: {caminho_grafico}")
+                except Exception as erro:
+                    print(f"Não foi possível gerar o gráfico: {erro}")
 
 
 
