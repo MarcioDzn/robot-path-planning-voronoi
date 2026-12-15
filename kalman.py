@@ -75,9 +75,11 @@ class EKFCamera:
         # ---- H, V, R (constantes) -------------------------------------
         self.use_heading = sigma_theta is not None
         if self.use_heading:
+            print("A")
             self.H = np.eye(3)
             self.R = np.diag([sigma_x**2, sigma_y**2, sigma_theta**2])
         else:
+            print("B")
             self.H = np.eye(3)[:2]
             self.R = np.diag([sigma_x**2, sigma_y**2])
         # medida = H x + v  ->  dh/dv = I

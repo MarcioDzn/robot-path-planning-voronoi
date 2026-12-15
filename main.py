@@ -359,7 +359,7 @@ def processar_frame(frame_bruto, calibracao, caminho_real):
         caminho_m = np.empty((0, 2))
         waypoints_formatados = []
     else:
-        caminho_px = simplificar_caminho(np.array(caminho_px), max_pontos=11)
+        caminho_px = simplificar_caminho(np.array(caminho_px), max_pontos=6)
         
         caminho_m = np.array(
             [calibracao.pixel_para_m(x, y, ORIGEM_PIXELS) for x, y in caminho_px],
@@ -384,8 +384,7 @@ def processar_frame(frame_bruto, calibracao, caminho_real):
     x_px, y_px = inicio_px
     x_red_m, y_red_m = calibracao.pixel_para_m(x_px, y_px, ORIGEM_PIXELS)
     
-    if centros_vermelhos:
-        fusao.atualizar_camera(x_red_m, y_red_m)
+    
 
     centro_px = (int(round(x_px)), int(round(y_px)))
     cv2.circle(frame, centro_px, 6, (0, 0, 255), -1)
@@ -436,9 +435,11 @@ def processar_frame(frame_bruto, calibracao, caminho_real):
     theta_rad = math.atan2(delta_x, delta_y)
     theta = math.degrees(theta_rad)
 
+    if centros_vermelhos:
+        fusao.atualizar_camera(x_red_m, y_red_m, theta_rad)
 
 
-    print("ANGULO:", theta, delta_x, delta_y)
+    print("ANGULO:", theta_rad, theta)
 
     tecla = cv2.waitKey(1) & 0xFF
     real_path = None

@@ -1,6 +1,7 @@
 from kalman import EKFCamera
 import math
 import threading
+import numpy as np
 
 
 class FusaoPose:
@@ -10,10 +11,10 @@ class FusaoPose:
     def __init__(self):
         self.lock = threading.Lock()
         self.ekf = EKFCamera(
-            alpha=[0.05, 0.01, 0.01, 0.05],
+            alpha=[0.05, 0.02, 0.02, 0.05],
             sigma_x=0.015, sigma_y=0.015,
-            sigma_theta=None,
-            degrees=True,
+            sigma_theta=np.deg2rad(1),
+            degrees=False,
         )
         self._z = None
 
@@ -22,14 +23,29 @@ class FusaoPose:
             self.ekf.reset(x, y, theta_rad)
             self._z = None
 
-    def atualizar_camera(self, x, y):
-        """Chamada pela thread da câmera a cada detecção REAL do marcador."""
+    def atualizar_camera(self, x, y, theta_rad):
+        """
+        Recebe uma nova medida completa da câmera:
+        x, y em metros e theta em radianos.
+        """
         with self.lock:
             if self.ekf.mu is None:
                 return
-            if math.hypot(x - self.ekf.mu[0], y - self.ekf.mu[1]) > self.GATE_M:
+
+            # Gate de posição: rejeita detecções muito distantes
+            distancia = math.hypot(
+                x - self.ekf.mu[0],
+                y - self.ekf.mu[1]
+            )
+
+            if distancia > self.GATE_M:
                 return
-            self._z = (x, y)
+
+            self._z = (
+                float(x),
+                float(y),
+                float(theta_rad)
+            )
 
     def pose(self, v, w):
         """Chamada pelo controle: predição com (v, w) + correção se houver medida nova."""
