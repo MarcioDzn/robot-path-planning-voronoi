@@ -215,6 +215,22 @@ def enviar_missao_robo(
         rv.parar()
         rv.fechar()
 
+def enviar_missao_robo_SEM_EKF(
+    ponto_robo,
+    waypoints_formatados
+):
+
+    rv.iniciar(PORTA_SERIAL, BAUD_RATE)
+
+    try:
+        rv.set_new_pose(ponto_robo)
+        rv.estado()
+        rv.executar_trajetoria(waypoints_formatados, timeout_por_ponto=40.0)
+
+    finally:
+        rv.parar()
+        rv.fechar()
+
 def enviar_missao_robo_postura(
     ponto_robo,
     waypoints_formatados
@@ -235,7 +251,23 @@ def enviar_missao_robo_postura(
         rvp.set_pose_provider(None)
         rvp.parar()
         rvp.fechar()
-    
+
+def enviar_missao_robo_postura_SEM_EKF(
+    ponto_robo,
+    waypoints_formatados
+):
+
+    rvp.iniciar(PORTA_SERIAL, BAUD_RATE)
+
+    try:
+        rvp.set_new_pose(ponto_robo)
+        rvp.estado()
+        rvp.executar_trajetoria(waypoints_formatados, timeout_por_ponto=40.0)
+
+    finally:
+        rvp.parar()
+        rvp.fechar()
+
 
 
 def desenharResultados(frame, objetos: list[Objeto], calibracao: Calibracao):
@@ -454,7 +486,7 @@ def processar_frame(frame_bruto, calibracao, caminho_real):
         t.start()
         print("START_POSICAO")
 
-    elif tecla in (ord('t'), ord('T')):
+    elif tecla in (ord('w'), ord('W')):
         real_path = caminho_px
         t = threading.Thread(
             target=enviar_missao_robo_postura, 
@@ -463,6 +495,27 @@ def processar_frame(frame_bruto, calibracao, caminho_real):
         )
         t.start()
         print("START_POSTURA")
+
+    elif tecla in (ord("g"), ord("G")):
+        real_path = caminho_px
+        print(waypoints_formatados[1:])
+        t = threading.Thread(
+            target=enviar_missao_robo_SEM_EKF, 
+            args=([x_red_m, y_red_m, theta], waypoints_formatados[1:]), 
+            daemon=True
+        )
+        t.start()
+        print("START_POSICAO (SEM EKF)")
+
+    elif tecla in (ord('t'), ord('T')):
+        real_path = caminho_px
+        t = threading.Thread(
+            target=enviar_missao_robo_postura_SEM_EKF, 
+            args=([x_red_m, y_red_m, theta], waypoints_formatados[1:]), 
+            daemon=True
+        )
+        t.start()
+        print("START_POSTURA (SEM EKF)")
 
     desenhar_referencial(frame, calibracao, ORIGEM_PIXELS)
     frame = desenharResultados(frame, objetos, calibracao)
