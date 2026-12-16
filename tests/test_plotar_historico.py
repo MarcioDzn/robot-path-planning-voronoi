@@ -6,6 +6,7 @@ from tempfile import TemporaryDirectory
 import numpy as np
 
 from plotar_historico import (
+    _extrair_orientacoes,
     _remover_prefixo_antes_do_inicio,
     _trajetoria_xy,
     calcular_distancia_percorrida,
@@ -13,6 +14,16 @@ from plotar_historico import (
 
 
 class TestTrajetoriaXY(unittest.TestCase):
+    def test_extrai_orientacoes_em_radianos_e_graus(self):
+        xs, ys, thetas = _extrair_orientacoes([
+            {"x_m": 0.0, "y_m": 0.0, "theta_rad": np.pi / 2},
+            {"x_m": 0.1, "y_m": 0.0, "theta_deg": 180},
+        ])
+
+        self.assertEqual(xs, [0.0, 0.1])
+        self.assertEqual(ys, [0.0, 0.0])
+        np.testing.assert_allclose(thetas, [np.pi / 2, np.pi])
+
     def test_calcula_distancia_acumulada_da_odometria(self):
         historico = {
             "inicio": {"x_m": 0.0, "y_m": 0.0},

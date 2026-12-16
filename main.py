@@ -35,7 +35,7 @@ CAM_INDEX = 0
 IMAGEM_CALIBRACAO = "novo/xadrez6.png"
 IMAGEM_PROCESSAMENTO = "novo/ang3.png"
 LADO_QUADRADO_M = 3 / 100
-ORIGEM_PIXELS = (50, 480)
+ORIGEM_PIXELS = (90, 330)
 INICIO_M = (-30.0 / 100, 23.0 / 100)
 OBJETIVO_M = (1.2,-0.15) #(-55.0 / 100, 0.0 / 100)
 RAIO_ROBO_M = 12.5 / 100
@@ -553,7 +553,7 @@ def processar_frame(frame_bruto, calibracao, caminho_real):
         caminho_m = np.empty((0, 2))
         waypoints_formatados = []
     else:
-        caminho_px = simplificar_caminho(np.array(caminho_px), max_pontos=11)
+        caminho_px = simplificar_caminho(np.array(caminho_px), max_pontos=6)
         
         caminho_m = np.array(
             [calibracao.pixel_para_m(x, y, ORIGEM_PIXELS) for x, y in caminho_px],
@@ -633,6 +633,7 @@ def processar_frame(frame_bruto, calibracao, caminho_real):
         fusao.atualizar_camera(x_red_m, y_red_m, theta_rad)
 
 
+    waypoints_formatados = [(0,0,0), (0.5, 0, 0),(1.0, 0, 0)]
     # print("ANGULO:", theta_rad, theta)
 
     tecla = cv2.waitKey(1) & 0xFF
@@ -791,6 +792,6 @@ def main():
 
 if __name__ == "__main__":
     main()
-    #wp = [(0.2, 0, 0),(0.2, 0.2, 0), (0.3, 0.1, 0)]
+    wp = [(0.5, 0, 0),(1.0, 0, 0)]
     #wp = [(0.2, 0, 0), (0.3, 0, 0), (0.4, 0, 0)]
-    #enviar_missao_robo(wp)
+    # enviar_missao_robo_SEM_EKF((0,0,0), wp)

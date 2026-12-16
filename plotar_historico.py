@@ -121,6 +121,60 @@ def _trajetoria_xy(pontos):
     return xs, ys
 
 
+def _extrair_orientacoes(pontos):
+    """Retorna posições e ângulos válidos para desenhar as setas de pose."""
+    xs, ys, thetas = [], [], []
+    anterior = None
+    for ponto in pontos:
+        if ponto is None:
+            continue
+        x, y = ponto.get("x_m"), ponto.get("y_m")
+        if x is None or y is None:
+            continue
+        x, y = float(x), float(y)
+        if not np.isfinite(x) or not np.isfinite(y):
+            continue
+        if (
+            anterior is not None
+            and np.hypot(x - anterior[0], y - anterior[1]) > MAX_PASSO_TRAJETORIA_M
+        ):
+            continue
+        anterior = (x, y)
+
+        if ponto.get("theta_rad") is not None:
+            theta = float(ponto["theta_rad"])
+        elif ponto.get("theta_deg") is not None:
+            theta = float(np.radians(ponto["theta_deg"]))
+        else:
+            continue
+        if np.isfinite(theta):
+            xs.append(x)
+            ys.append(y)
+            thetas.append(theta)
+    return xs, ys, thetas
+
+
+def _plotar_setas_orientacao(ax, pontos, cor, label=None, zorder=5):
+    xs, ys, thetas = _extrair_orientacoes(pontos)
+    if not xs:
+        return
+    comprimento = 0.08
+    ax.quiver(
+        xs,
+        ys,
+        comprimento * np.cos(thetas),
+        comprimento * np.sin(thetas),
+        angles="xy",
+        scale_units="xy",
+        scale=1,
+        color=cor,
+        alpha=0.65,
+        width=0.003,
+        zorder=zorder,
+        label=label,
+    )
+
+
 def plotar_historico(caminho_json):
     """Plota rota planejada e trajetórias registradas; retorna o PNG gerado."""
     caminho_json = Path(caminho_json)
@@ -144,6 +198,14 @@ def plotar_historico(caminho_json):
                 label="Rota planejada", zorder=4)
         ax.scatter(wx, wy, marker="s", color="tab:orange",
                    label="Waypoints", zorder=4)
+        # pontos_waypoint = [
+        #     {"x_m": ponto[0], "y_m": ponto[1], "theta_deg": ponto[2]}
+        #     for ponto in waypoints
+        #     if len(ponto) > 2
+        # ]
+        # _plotar_setas_orientacao(
+        #     ax, pontos_waypoint, "darkorange", label="Orientação waypoint"
+        # )
         for indice, (x, y) in enumerate(zip(wx, wy), start=1):
             ax.annotate(str(indice), (x, y), xytext=(5, 5),
                         textcoords="offset points", color="darkorange")
@@ -186,9 +248,14 @@ def plotar_historico(caminho_json):
 
     convergencias = historico.get("convergencias_waypoints", [])
     finais = []
+    # ekf_convergido = []
+    # odometria_convergida = []
     for evento in convergencias:
         pose = evento.get("ekf_estimado") or evento.get("odometria")
         alvo = evento.get("alvo")
+        # pose_ekf = evento.get("ekf_estimado")
+        # pose_odometria = evento.get("odometria")
+        # pose = pose_ekf or pose_odometria
         if pose is not None and alvo is not None:
             distancia = np.hypot(
                 pose["x_m"] - alvo["x_m"], pose["y_m"] - alvo["y_m"]
@@ -201,6 +268,14 @@ def plotar_historico(caminho_json):
         ax.scatter([p["x_m"] for p in finais], [p["y_m"] for p in finais],
                    marker="*", s=140, color="gold", edgecolors="black",
                    label="Posição ao convergir (EKF/odometria)", zorder=6)
+    # _plotar_setas_orientacao(
+    #     ax, ekf_convergido, "tab:green",
+    #     label="Orientação EKF ao convergir", zorder=7
+    # )
+    # _plotar_setas_orientacao(
+    #     ax, odometria_convergida, "tab:red",
+    #     label="Orientação odometria ao convergir", zorder=7
+    # )
 
     modo = historico.get("modo", "missão")
     ax.set_title(f"Trajetória do robô e waypoints ({modo})")
@@ -505,7 +580,7 @@ def plotar_incerteza_ekf(caminho_json):
 
 
 if __name__ == "__main__":
-    var = "artigo/SEM_EKF_POSICAO/historico_trajetoria_20261215_151957.json"
+    var = "teste_final/POSICAO_SEM_EKF/historico_trajetoria_20261216_104834.json"
     plotar_historico(var)
     plotar_distancias_camera(var)
     plotar_componentes_pose_tempo(var)
