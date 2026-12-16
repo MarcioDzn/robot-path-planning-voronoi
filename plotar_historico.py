@@ -10,7 +10,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 
-MAX_PASSO_TRAJETORIA_M = 0.5
+MAX_PASSO_TRAJETORIA_M = 4
 
 
 def _filtrar_saltos(pontos):
@@ -34,6 +34,57 @@ def _filtrar_saltos(pontos):
         validos.append(ponto)
         anterior = (x, y)
     return validos
+
+
+def _remover_prefixo_antes_do_inicio(pontos, inicio, tolerancia_m=0.25):
+    """Descarta poses de odometria anteriores à inicialização da missão."""
+    for indice, ponto in enumerate(pontos):
+        if ponto is None:
+            continue
+        x, y = ponto.get("x_m"), ponto.get("y_m")
+        if x is None or y is None:
+            continue
+        if np.hypot(float(x) - inicio["x_m"], float(y) - inicio["y_m"]) <= tolerancia_m:
+            return pontos[indice:]
+    return pontos
+
+
+def calcular_distancia_percorrida(caminho_json):
+    """Retorna em metros a distância acumulada pela odometria no histórico."""
+    caminho_json = Path(caminho_json)
+    with caminho_json.open(encoding="utf-8") as arquivo:
+        historico = json.load(arquivo)
+
+    amostras = historico.get("amostras", [])
+    pontos = [amostra.get("odometria") for amostra in amostras]
+    inicio = historico.get("inicio")
+    if inicio is not None:
+        pontos = _remover_prefixo_antes_do_inicio(pontos, inicio)
+
+    distancia_total = 0.0
+    anterior = (
+        (float(inicio["x_m"]), float(inicio["y_m"]))
+        if inicio is not None
+        else None
+    )
+    for ponto in pontos:
+        if ponto is None or ponto.get("x_m") is None or ponto.get("y_m") is None:
+            anterior = None
+            continue
+
+        x, y = float(ponto["x_m"]), float(ponto["y_m"])
+        if not np.isfinite(x) or not np.isfinite(y):
+            anterior = None
+            continue
+
+        atual = (x, y)
+        if anterior is not None:
+            passo = float(np.hypot(x - anterior[0], y - anterior[1]))
+            if passo <= MAX_PASSO_TRAJETORIA_M:
+                distancia_total += passo
+        anterior = atual
+
+    return distancia_total
 
 
 def _trajetoria_xy(pontos):
@@ -63,10 +114,10 @@ def _trajetoria_xy(pontos):
             xs.append(np.nan)
             ys.append(np.nan)
             continue
-
         xs.append(x)
         ys.append(y)
         anterior = (x, y)
+
     return xs, ys
 
 
@@ -104,7 +155,9 @@ def plotar_historico(caminho_json):
         ("odometria", "Odometria", "tab:red", "-"),
     )
     for chave, rotulo, cor, estilo in estilos:
-        pontos = _filtrar_saltos([amostra.get(chave) for amostra in amostras])
+        pontos = [amostra.get(chave) for amostra in amostras]
+        if chave == "odometria" and inicio is not None:
+            pontos = _remover_prefixo_antes_do_inicio(pontos, inicio)
         if any(p is not None for p in pontos):
             xs, ys = _trajetoria_xy(pontos)
             ax.plot(xs, ys, linestyle=estilo, color=cor, linewidth=1.5,
@@ -449,3 +502,11 @@ def plotar_incerteza_ekf(caminho_json):
     fig.savefig(caminho_png, dpi=160)
     plt.close(fig)
     return caminho_png
+
+
+if __name__ == "__main__":
+    var = "artigo/SEM_EKF_POSICAO/historico_trajetoria_20261215_151957.json"
+    plotar_historico(var)
+    plotar_distancias_camera(var)
+    plotar_componentes_pose_tempo(var)
+    print(calcular_distancia_percorrida(var))
