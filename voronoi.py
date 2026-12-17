@@ -5,7 +5,7 @@ from scipy.spatial import Voronoi
 import heapq
 
 
-PASSO_AMOSTRA = 10        # distância (px) entre sites ao longo do contorno
+PASSO_AMOSTRA = 10
 FATOR_ARCO = 1.22
 
 
@@ -69,8 +69,6 @@ def inside_bounds(p, limites):
 
 
 def amostrar_poligono(poly, passo=PASSO_AMOSTRA):
-    # gera pontos ao longo de TODAS as arestas do polígono (não só os vértices),
-    # para o Voronoi aproximar bem a distância às arestas retas.
     pts = []
 
     for i in range(len(poly)):
@@ -125,7 +123,7 @@ def build_voronoi_roadmap(obstaculos, limites, proibido):
         if todos_ids[s1] == todos_ids[s2]:
             i = todos_ids[s1]
             d_arco = abs(pos[s1] - pos[s2])
-            d_arco = min(d_arco, perimetros[i] - d_arco)   # contorno é fechado
+            d_arco = min(d_arco, perimetros[i] - d_arco)
             d_euc = np.linalg.norm(pontos[s1] - pontos[s2])
             if d_arco < FATOR_ARCO * d_euc:
                 continue
@@ -184,13 +182,11 @@ def dijkstra_on_edges(edges, start, goal):
     start = _point2(start)
     goal = _point2(goal)
 
-    # encontra os nós mais próximos do início e do objetivo
     nos = list(graph.keys())
 
     no_start = min(nos, key=lambda p: np.linalg.norm(np.array(p) - start))
     no_goal = min(nos, key=lambda p: np.linalg.norm(np.array(p) - goal))
 
-    # conecta início e objetivo ao grafo
     graph.setdefault(start, []).append(
         (no_start, np.linalg.norm(np.array(start) - no_start))
     )

@@ -76,11 +76,9 @@ def formatar_waypoints(caminho_m):
     for i in range(n_pts):
         x, y = caminho_m[i]           
 
-        # robô não precisa saber da orientação
         waypoints_formatados.append((float(x), float(y)))
         
     
-    # pegar angulo de cada waypoint
     for i in range(1, len(waypoints_formatados)):
         waypoint_prev = waypoints_formatados[i-1]
         waypoint_curr = waypoints_formatados[i]
@@ -100,7 +98,6 @@ def formatar_waypoints(caminho_m):
 
 
 def desenhar_setas_waypoints(frame, caminho_px, waypoints_formatados, calibracao):
-    """Desenha a orientação theta de cada waypoint sobre o ponto laranja."""
     for i, ponto_px in enumerate(caminho_px):
         theta = None
 
@@ -109,8 +106,6 @@ def desenhar_setas_waypoints(frame, caminho_px, waypoints_formatados, calibracao
             if len(waypoint) >= 3:
                 theta = waypoint[2]
 
-        # O primeiro waypoint não possui theta em formatar_waypoints; usa
-        # a orientação do segmento seguinte para representar a direção inicial.
         if theta is None and i == 0 and len(waypoints_formatados) >= 2:
             if len(waypoints_formatados[1]) >= 3:
                 theta = waypoints_formatados[1][2]
@@ -170,7 +165,6 @@ def controle_referencia_variavel_posicao(
     v_ang_max,
     tol,
 ):
-    """Calcula (velocidade linear, omega) para a pose atual e o alvo."""
     x, y, theta = pose_atual
     x_d, y_d = objetivo
     valores = (x, y, theta, x_d, y_d, k_l, k_theta, v_lin_max, v_ang_max, tol)
@@ -574,7 +568,6 @@ def processar_frame(frame_bruto, calibracao, caminho_real):
 
         # desenhar_setas_waypoints(frame, caminho_px, waypoints_formatados, calibracao)
 
-    # marcacao do centro vermelho
     x_px, y_px = inicio_px
     x_red_m, y_red_m = calibracao.pixel_para_m(x_px, y_px, ORIGEM_PIXELS)
     
@@ -792,6 +785,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-    # wp = [(0.5, 0, 0),(1.0, 0, 0)]
-    #wp = [(0.2, 0, 0), (0.3, 0, 0), (0.4, 0, 0)]
-    # enviar_missao_robo_SEM_EKF((0,0,0), wp)

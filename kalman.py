@@ -21,24 +21,22 @@ class EKFCamera:
         self.sigma_y = sigma_y
         self.configure_heading_measurement(sigma_theta)
 
-        self.mu = None            # x̂ (None até inicializar)
-        self.Sigma = None         # P
+        self.mu = None
+        self.Sigma = None
 
 
         self.mu_pred = None
         self.Sigma_pred = None  
 
 
-        self.likelihood = 1.0     # p(z) da última correção
+        self.likelihood = 1.0
         self._t_last = None
 
 
     def reset(self, x, y, theta, P0=None):
-        """Inicializa o estado. theta em graus se degrees=True, senão rad."""
         th = np.deg2rad(theta) if self.degrees else theta
         self.mu = np.array([x, y, wrap_angle(th)], dtype=float)
 
-        # incerteza inicial: 5 cm em x e y, 5 graus em theta
         self.Sigma = (np.diag([0.05**2, 0.05**2, np.deg2rad(5)**2])
                       if P0 is None else np.asarray(P0, dtype=float))
         self.mu_pred = None
@@ -46,7 +44,6 @@ class EKFCamera:
         self._t_last = None
 
     def configure_heading_measurement(self, sigma_theta=None):
-        """Configura a correção da câmera para posição ou pose completa."""
         self.use_heading = sigma_theta is not None
         self.H = np.eye(3) if self.use_heading else np.eye(3)[:2]
         self.V = np.eye(self.H.shape[0])
@@ -62,7 +59,6 @@ class EKFCamera:
                 "th_rad": float(th), "th_deg": float(np.degrees(th))}
 
     def pixel_to_world(self, px, py):
-        """Converte pixel -> metros usando a homografia informada."""
         if self.homography is None:
             raise ValueError("Passe 'homography' no construtor para usar isto.")
         p = self.homography @ np.array([px, py, 1.0])
@@ -96,7 +92,6 @@ class EKFCamera:
         s, c = np.sin(th), np.cos(th)
         a1, a2, a3, a4 = self.alpha
 
-        # A = df/dx em (x̂, u, 0)
         A = np.array([
             [1.0, 0.0, -vel * dt * s],
             [0.0, 1.0,  vel * dt * c],
@@ -126,7 +121,6 @@ class EKFCamera:
         if self.use_heading:
             innov[2] = wrap_angle(innov[2])
 
-        # K = P⁻ Hᵀ (H P⁻ Hᵀ + V R Vᵀ)⁻¹
         S = H @ self.Sigma @ H.T + V @ R @ V.T
         S_inv = np.linalg.inv(S)
         K = self.Sigma @ H.T @ S_inv
@@ -135,7 +129,6 @@ class EKFCamera:
         mu[2] = wrap_angle(mu[2])
         self.mu = mu
 
-        # (+ simetrização para evitar deriva numérica)
         P = (np.eye(3) - K @ H) @ self.Sigma
         self.Sigma = 0.5 * (P + P.T)
 

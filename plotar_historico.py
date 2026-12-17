@@ -1,5 +1,3 @@
-"""Gera uma figura 2D a partir do JSON de uma missão."""
-
 import json
 from pathlib import Path
 
@@ -14,7 +12,6 @@ MAX_PASSO_TRAJETORIA_M = 4
 
 
 def _filtrar_saltos(pontos):
-    """Remove poses não finitas e saltos incompatíveis com uma amostra."""
     validos = []
     anterior = None
     for ponto in pontos:
@@ -37,7 +34,6 @@ def _filtrar_saltos(pontos):
 
 
 def _remover_prefixo_antes_do_inicio(pontos, inicio, tolerancia_m=0.25):
-    """Descarta poses de odometria anteriores à inicialização da missão."""
     for indice, ponto in enumerate(pontos):
         if ponto is None:
             continue
@@ -50,7 +46,6 @@ def _remover_prefixo_antes_do_inicio(pontos, inicio, tolerancia_m=0.25):
 
 
 def calcular_distancia_percorrida(caminho_json):
-    """Retorna em metros a distância acumulada pela odometria no histórico."""
     caminho_json = Path(caminho_json)
     with caminho_json.open(encoding="utf-8") as arquivo:
         historico = json.load(arquivo)
@@ -88,7 +83,6 @@ def calcular_distancia_percorrida(caminho_json):
 
 
 def _trajetoria_xy(pontos):
-    """Converte poses em coordenadas, abrindo lacunas nos saltos impossíveis."""
     xs, ys = [], []
     anterior = None
     for ponto in pontos:
@@ -122,7 +116,6 @@ def _trajetoria_xy(pontos):
 
 
 def _extrair_orientacoes(pontos):
-    """Retorna posições e ângulos válidos para desenhar as setas de pose."""
     xs, ys, thetas = [], [], []
     anterior = None
     for ponto in pontos:
@@ -176,7 +169,6 @@ def _plotar_setas_orientacao(ax, pontos, cor, label=None, zorder=5):
 
 
 def plotar_historico(caminho_json):
-    """Plota rota planejada e trajetórias registradas; retorna o PNG gerado."""
     caminho_json = Path(caminho_json)
     with caminho_json.open(encoding="utf-8") as arquivo:
         historico = json.load(arquivo)
@@ -293,7 +285,6 @@ def plotar_historico(caminho_json):
 
 
 def plotar_distancias_camera(caminho_json):
-    """Plota distância 2D câmera-EKF e câmera-odometria ao longo do tempo."""
     caminho_json = Path(caminho_json)
     with caminho_json.open(encoding="utf-8") as arquivo:
         historico = json.load(arquivo)
@@ -398,7 +389,6 @@ def plotar_distancias_camera(caminho_json):
 
 
 def plotar_componentes_pose_tempo(caminho_json):
-    """Compara x, y e orientação da câmera, EKF e odometria ao longo do tempo."""
     caminho_json = Path(caminho_json)
     with caminho_json.open(encoding="utf-8") as arquivo:
         historico = json.load(arquivo)
@@ -501,7 +491,6 @@ def plotar_componentes_pose_tempo(caminho_json):
 
 
 def plotar_incerteza_ekf(caminho_json):
-    """Cria uma figura independente com a incerteza posterior do EKF."""
     caminho_json = Path(caminho_json)
     with caminho_json.open(encoding="utf-8") as arquivo:
         historico = json.load(arquivo)

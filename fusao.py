@@ -32,7 +32,6 @@ class FusaoPose:
         }
 
     def iniciar_historico(self, waypoints, inicio=None, com_ekf=True):
-        """Inicia o histórico da missão com a posição inicial e a rota."""
         with self.lock:
             self.historico = {
                 "modo": "ekf" if com_ekf else "sem_ekf",
@@ -52,7 +51,6 @@ class FusaoPose:
             self._ultima_odometria = None
 
     def salvar_historico(self, caminho=None):
-        """Salva uma cópia consistente do histórico em JSON."""
         if caminho is None:
             nome = time.strftime("historico_trajetoria_%Y%m%d_%H%M%S.json")
             caminho = Path(nome)
@@ -72,10 +70,6 @@ class FusaoPose:
             self._z = None
 
     def atualizar_camera(self, x, y, theta_rad):
-        """
-        Recebe uma nova medida completa da câmera:
-        x, y em metros e theta em radianos.
-        """
         with self.lock:
             timestamp = time.perf_counter()
             self._camera_latest = {
@@ -93,7 +87,6 @@ class FusaoPose:
             if self.ekf.mu is None:
                 return
 
-            # Gate de posição: rejeita detecções muito distantes
             distancia = math.hypot(
                 x - self.ekf.mu[0],
                 y - self.ekf.mu[1]
@@ -111,7 +104,6 @@ class FusaoPose:
             )
 
     def pose(self, v, w, odometria=None):
-        """Chamada pelo controle: predição com (v, w) + correção se houver medida nova."""
         with self.lock:
             z, self._z = self._z, None
             self.ekf.step(u=(v, w), z=z)
@@ -153,7 +145,6 @@ class FusaoPose:
         return p["x"], p["y"], p["th_rad"]
 
     def registrar_amostra_sem_ekf(self, odometria):
-        """Registra a odometria em cada iteração de uma missão sem EKF."""
         with self.lock:
             odom = {
                 "x_m": float(odometria["x"]),
@@ -171,7 +162,6 @@ class FusaoPose:
             })
 
     def registrar_convergencia_waypoint(self, indice, alvo):
-        """Registra estados sincronizados no ciclo em que o controle converge."""
         with self.lock:
             pose = self.ekf.pose if self._historico_com_ekf else None
             mu_pred = self.ekf.mu_pred if self._historico_com_ekf else None

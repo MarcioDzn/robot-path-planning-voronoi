@@ -8,7 +8,7 @@ AJUSTE_ANGULO_GRAUS = 0
 def adicionar_borda_preta(imagem):
     return cv2.copyMakeBorder(
         imagem,
-        1, 1, 1, 1,  # 1 pixel em cada lado
+        1, 1, 1, 1,
         cv2.BORDER_CONSTANT,
         value=(0, 0, 0)
     )
