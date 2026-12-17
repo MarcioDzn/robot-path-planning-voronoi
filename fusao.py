@@ -8,8 +8,7 @@ from pathlib import Path
 
 
 class FusaoPose:
-    """Liga a câmera (thread principal) ao controle (thread da missão)."""
-    GATE_M = 0.25
+    GATE_M = 2
 
     def __init__(self):
         self.lock = threading.Lock()

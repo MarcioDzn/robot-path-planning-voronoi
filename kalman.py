@@ -1,3 +1,4 @@
+
 import time
 import numpy as np
 
@@ -9,6 +10,7 @@ def wrap_angle(a):
 class EKFCamera:
     def __init__(self, alpha, sigma_x, sigma_y, sigma_theta=None,
                  degrees=True, homography=None, q_min=1e-6):
+       
         self.alpha = np.asarray(alpha, dtype=float)
         self.q_min = float(q_min)
         self.degrees = degrees
@@ -29,7 +31,8 @@ class EKFCamera:
 
         self.likelihood = 1.0     # p(z) da última correção
         self._t_last = None
-        
+
+
     def reset(self, x, y, theta, P0=None):
         """Inicializa o estado. theta em graus se degrees=True, senão rad."""
         th = np.deg2rad(theta) if self.degrees else theta
@@ -100,14 +103,12 @@ class EKFCamera:
             [0.0, 0.0,  1.0],
         ])
 
-        # W = df/dw em (x̂, u, 0)   (w = ruído somado a vel e omega)
         W = np.array([
             [c * dt, 0.0],
             [s * dt, 0.0],
             [0.0,    dt],
         ])
 
-        # Q = cov(w)  (ruído proporcional ao controle + piso)
         Q = np.diag([a1 * vel**2 + a2 * omega**2 + self.q_min,
                      a3 * vel**2 + a4 * omega**2 + self.q_min])
 
@@ -121,7 +122,6 @@ class EKFCamera:
         H, V, R = self.H, self.V, self.R
         z = self._parse_z(z)
 
-        # resíduo: z - h(x̂⁻, 0)
         innov = z - H @ self.mu
         if self.use_heading:
             innov[2] = wrap_angle(innov[2])
@@ -143,18 +143,12 @@ class EKFCamera:
                            * np.exp(-0.5 * innov @ S_inv @ innov))
 
     def step(self, u, z=None, dt=None):
-        """
-        u  : (vel, omega)
-        z  : medida da câmera ou None (frame sem detecção)
-        dt : segundos desde o último step; se None, mede com o relógio
-        Retorna a pose estimada (dict) ou None se ainda não inicializou.
-        """
+    
         now = time.perf_counter()
         if dt is None:
             dt = 0.0 if self._t_last is None else now - self._t_last
         self._t_last = now
 
-        # primeira medida inicializa o filtro
         if self.mu is None:
             if z is None:
                 return None
