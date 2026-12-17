@@ -1,0 +1,165 @@
+
+import time
+import numpy as np
+
+
+def wrap_angle(a):
+    return (a + np.pi) % (2 * np.pi) - np.pi
+
+
+class EKFCamera:
+    def __init__(self, alpha, sigma_x, sigma_y, sigma_theta=None,
+                 degrees=True, homography=None, q_min=1e-6):
+       
+        self.alpha = np.asarray(alpha, dtype=float)
+        self.q_min = float(q_min)
+        self.degrees = degrees
+        self.homography = (None if homography is None
+                           else np.asarray(homography, float))
+
+        self.sigma_x = sigma_x
+        self.sigma_y = sigma_y
+        self.configure_heading_measurement(sigma_theta)
+
+        self.mu = None            # x̂ (None até inicializar)
+        self.Sigma = None         # P
+
+
+        self.mu_pred = None
+        self.Sigma_pred = None  
+
+
+        self.likelihood = 1.0     # p(z) da última correção
+        self._t_last = None
+
+
+    def reset(self, x, y, theta, P0=None):
+        """Inicializa o estado. theta em graus se degrees=True, senão rad."""
+        th = np.deg2rad(theta) if self.degrees else theta
+        self.mu = np.array([x, y, wrap_angle(th)], dtype=float)
+
+        # incerteza inicial: 5 cm em x e y, 5 graus em theta
+        self.Sigma = (np.diag([0.05**2, 0.05**2, np.deg2rad(5)**2])
+                      if P0 is None else np.asarray(P0, dtype=float))
+        self.mu_pred = None
+        self.Sigma_pred = None
+        self._t_last = None
+
+    def configure_heading_measurement(self, sigma_theta=None):
+        """Configura a correção da câmera para posição ou pose completa."""
+        self.use_heading = sigma_theta is not None
+        self.H = np.eye(3) if self.use_heading else np.eye(3)[:2]
+        self.V = np.eye(self.H.shape[0])
+        variancias = [self.sigma_x**2, self.sigma_y**2]
+        if self.use_heading:
+            variancias.append(sigma_theta**2)
+        self.R = np.diag(variancias)
+
+    @property
+    def pose(self):
+        x, y, th = self.mu
+        return {"x": float(x), "y": float(y),
+                "th_rad": float(th), "th_deg": float(np.degrees(th))}
+
+    def pixel_to_world(self, px, py):
+        """Converte pixel -> metros usando a homografia informada."""
+        if self.homography is None:
+            raise ValueError("Passe 'homography' no construtor para usar isto.")
+        p = self.homography @ np.array([px, py, 1.0])
+        return p[0] / p[2], p[1] / p[2]
+
+    def _parse_z(self, z):
+        z = np.asarray(z, dtype=float).reshape(-1)
+        if self.use_heading:
+            if z.size != 3:
+                raise ValueError("A medida deve conter x, y e theta.")
+            if self.degrees:
+                z[2] = np.deg2rad(z[2])
+            z[2] = wrap_angle(z[2])
+        else:
+            if z.size not in (2, 3):
+                raise ValueError("A medida deve conter x e y, com theta opcional.")
+            z = z[:2]
+        return z
+
+    @staticmethod
+    def f(x, u, dt):
+        vel, omega = u
+        th = x[2]
+        return np.array([x[0] + vel * np.cos(th) * dt,
+                         x[1] + vel * np.sin(th) * dt,
+                         wrap_angle(th + omega * dt)])
+
+    def predict(self, u, dt):
+        vel, omega = u
+        th = self.mu[2]
+        s, c = np.sin(th), np.cos(th)
+        a1, a2, a3, a4 = self.alpha
+
+        # A = df/dx em (x̂, u, 0)
+        A = np.array([
+            [1.0, 0.0, -vel * dt * s],
+            [0.0, 1.0,  vel * dt * c],
+            [0.0, 0.0,  1.0],
+        ])
+
+        W = np.array([
+            [c * dt, 0.0],
+            [s * dt, 0.0],
+            [0.0,    dt],
+        ])
+
+        Q = np.diag([a1 * vel**2 + a2 * omega**2 + self.q_min,
+                     a3 * vel**2 + a4 * omega**2 + self.q_min])
+
+        self.mu = self.f(self.mu, u, dt)
+        self.Sigma = A @ self.Sigma @ A.T + W @ Q @ W.T
+
+        self.mu_pred = self.mu.copy()
+        self.Sigma_pred = self.Sigma.copy()
+
+    def correct(self, z):
+        H, V, R = self.H, self.V, self.R
+        z = self._parse_z(z)
+
+        innov = z - H @ self.mu
+        if self.use_heading:
+            innov[2] = wrap_angle(innov[2])
+
+        # K = P⁻ Hᵀ (H P⁻ Hᵀ + V R Vᵀ)⁻¹
+        S = H @ self.Sigma @ H.T + V @ R @ V.T
+        S_inv = np.linalg.inv(S)
+        K = self.Sigma @ H.T @ S_inv
+
+        mu = self.mu + K @ innov
+        mu[2] = wrap_angle(mu[2])
+        self.mu = mu
+
+        # (+ simetrização para evitar deriva numérica)
+        P = (np.eye(3) - K @ H) @ self.Sigma
+        self.Sigma = 0.5 * (P + P.T)
+
+        self.likelihood = (np.linalg.det(2 * np.pi * S) ** -0.5
+                           * np.exp(-0.5 * innov @ S_inv @ innov))
+
+    def step(self, u, z=None, dt=None):
+    
+        now = time.perf_counter()
+        if dt is None:
+            dt = 0.0 if self._t_last is None else now - self._t_last
+        self._t_last = now
+
+        if self.mu is None:
+            if z is None:
+                return None
+            z = np.asarray(z, dtype=float)
+            self.reset(z[0], z[1], z[2] if self.use_heading else 0.0)
+            return self.pose
+
+        self.predict(u, dt)
+
+        if z is not None:
+            self.correct(z)
+        else:
+            self.likelihood = 1.0
+        return self.pose

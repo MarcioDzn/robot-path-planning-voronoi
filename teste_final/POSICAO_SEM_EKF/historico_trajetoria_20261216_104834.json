@@ -1,0 +1,5883 @@
+{
+  "modo": "sem_ekf",
+  "inicio": {
+    "x_m": 0.006132684286929668,
+    "y_m": 0.005864314404672208
+  },
+  "waypoints": [
+    [
+      0.5,
+      0.0,
+      0.0
+    ],
+    [
+      1.0,
+      0.0,
+      0.0
+    ]
+  ],
+  "medidas_camera": [
+    {
+      "timestamp_monotonic_s": 25231.262448873,
+      "x_m": 0.002133684723062376,
+      "y_m": 0.005953771032091361,
+      "theta_rad": 0.07410775364869845,
+      "passou_gate_ekf": null
+    },
+    {
+      "timestamp_monotonic_s": 25231.811765755,
+      "x_m": 0.004133184504996022,
+      "y_m": 0.005909042718381784,
+      "theta_rad": 0.13754710162433084,
+      "passou_gate_ekf": null
+    },
+    {
+      "timestamp_monotonic_s": 25232.363632007,
+      "x_m": 0.028127181888199772,
+      "y_m": 0.005372302953866865,
+      "theta_rad": 0.1629819284618063,
+      "passou_gate_ekf": null
+    },
+    {
+      "timestamp_monotonic_s": 25232.901495792,
+      "x_m": 0.084202632409761,
+      "y_m": 0.008118909733866012,
+      "theta_rad": 0.10198897301287296,
+      "passou_gate_ekf": null
+    },
+    {
+      "timestamp_monotonic_s": 25233.438502756,
+      "x_m": 0.14009916967648395,
+      "y_m": 0.0028675173861305737,
+      "theta_rad": 0.07111075962470098,
+      "passou_gate_ekf": null
+    },
+    {
+      "timestamp_monotonic_s": 25233.999497974,
+      "x_m": 0.1940409354749828,
+      "y_m": -0.0003396468659616412,
+      "theta_rad": 0.00887381189637985,
+      "passou_gate_ekf": null
+    },
+    {
+      "timestamp_monotonic_s": 25234.540096278,
+      "x_m": 0.24193947361397117,
+      "y_m": -0.005412125958858772,
+      "theta_rad": -0.05461290396914225,
+      "passou_gate_ekf": null
+    },
+    {
+      "timestamp_monotonic_s": 25235.114645297,
+      "x_m": 0.283794784093449,
+      "y_m": -0.01234991989256082,
+      "theta_rad": -0.054612903969141806,
+      "passou_gate_ekf": null
+    },
+    {
+      "timestamp_monotonic_s": 25235.655040151,
+      "x_m": 0.31969632354083555,
+      "y_m": -0.017154029103200494,
+      "theta_rad": -0.12203467402504933,
+      "passou_gate_ekf": null
+    },
+    {
+      "timestamp_monotonic_s": 25236.214728136,
+      "x_m": 0.3515094067969355,
+      "y_m": -0.025867681250288304,
+      "theta_rad": -0.15491755383056222,
+      "passou_gate_ekf": null
+    },
+    {
+      "timestamp_monotonic_s": 25236.775590582,
+      "x_m": 0.3774134473346537,
+      "y_m": -0.03044814889238009,
+      "theta_rad": -0.19907487760392562,
+      "passou_gate_ekf": null
+    },
+    {
+      "timestamp_monotonic_s": 25237.329631079,
+      "x_m": 0.40327275955866243,
+      "y_m": -0.03702811631640552,
+      "theta_rad": -0.16426307613805202,
+      "passou_gate_ekf": null
+    },
+    {
+      "timestamp_monotonic_s": 25237.896712668,
+      "x_m": 0.4230888441231605,
+      "y_m": -0.04547339858123588,
+      "theta_rad": -0.1642630761380539,
+      "passou_gate_ekf": null
+    },
+    {
+      "timestamp_monotonic_s": 25238.462570696,
+      "x_m": 0.44099488553314425,
+      "y_m": -0.04987495296848936,
+      "theta_rad": -0.19907487760392467,
+      "passou_gate_ekf": null
+    },
+    {
+      "timestamp_monotonic_s": 25239.007188399,
+      "x_m": 0.4528129709699078,
+      "y_m": -0.0581413219784814,
+      "theta_rad": -0.23345935475663457,
+      "passou_gate_ekf": null
+    },
+    {
+      "timestamp_monotonic_s": 25239.563464395,
+      "x_m": 0.460855698411352,
+      "y_m": -0.056320735451386064,
+      "theta_rad": -0.24103496740782843,
+      "passou_gate_ekf": null
+    },
+    {
+      "timestamp_monotonic_s": 25240.123104814,
+      "x_m": 0.46480996966150967,
+      "y_m": -0.05840969186073886,
+      "theta_rad": -0.19907487760392467,
+      "passou_gate_ekf": null
+    },
+    {
+      "timestamp_monotonic_s": 25240.694267753,
+      "x_m": 0.46480996966150967,
+      "y_m": -0.05840969186073886,
+      "theta_rad": -0.2054768387963726,
+      "passou_gate_ekf": null
+    },
+    {
+      "timestamp_monotonic_s": 25241.239856048,
+      "x_m": 0.4668541977571529,
+      "y_m": -0.05645492039251479,
+      "theta_rad": -0.16944437692229,
+      "passou_gate_ekf": null
+    },
+    {
+      "timestamp_monotonic_s": 25241.810744647,
+      "x_m": 0.47076374069360105,
+      "y_m": -0.06054337658380123,
+      "theta_rad": -0.20547683879637263,
+      "passou_gate_ekf": null
+    },
+    {
+      "timestamp_monotonic_s": 25242.348485363,
+      "x_m": 0.47080846900731066,
+      "y_m": -0.05854387680186759,
+      "theta_rad": -0.16426307613805102,
+      "passou_gate_ekf": null
+    },
+    {
+      "timestamp_monotonic_s": 25242.901342525,
+      "x_m": 0.47080846900731066,
+      "y_m": -0.05854387680186759,
+      "theta_rad": -0.16426307613805102,
+      "passou_gate_ekf": null
+    },
+    {
+      "timestamp_monotonic_s": 25243.442765795,
+      "x_m": 0.47280796878924425,
+      "y_m": -0.05858860511557717,
+      "theta_rad": -0.164263076138052,
+      "passou_gate_ekf": null
+    },
+    {
+      "timestamp_monotonic_s": 25243.999566649,
+      "x_m": 0.47280796878924425,
+      "y_m": -0.05858860511557717,
+      "theta_rad": -0.12910169418302372,
+      "passou_gate_ekf": null
+    },
+    {
+      "timestamp_monotonic_s": 25244.551059238,
+      "x_m": 0.4728526971029538,
+      "y_m": -0.05658910533364352,
+      "theta_rad": -0.164263076138052,
+      "passou_gate_ekf": null
+    },
+    {
+      "timestamp_monotonic_s": 25245.117662893,
+      "x_m": 0.4748074685711779,
+      "y_m": -0.05863333342928674,
+      "theta_rad": -0.13302324270778418,
+      "passou_gate_ekf": null
+    },
+    {
+      "timestamp_monotonic_s": 25245.65060414,
+      "x_m": 0.4728526971029538,
+      "y_m": -0.05658910533364352,
+      "theta_rad": -0.12203467402505025,
+      "passou_gate_ekf": null
+    },
+    {
+      "timestamp_monotonic_s": 25246.214621339,
+      "x_m": 0.5227954633375855,
+      "y_m": -0.059706812958316584,
+      "theta_rad": 0.008873811896382448,
+      "passou_gate_ekf": null
+    },
+    {
+      "timestamp_monotonic_s": 25246.74741927,
+      "x_m": 0.5747377293541507,
+      "y_m": -0.06286924889669922,
+      "theta_rad": 0.07730263095727367,
+      "passou_gate_ekf": null
+    },
+    {
+      "timestamp_monotonic_s": 25247.301791509,
+      "x_m": 0.642675993626185,
+      "y_m": -0.06638951134475847,
+      "theta_rad": 0.014654094340041402,
+      "passou_gate_ekf": null
+    },
+    {
+      "timestamp_monotonic_s": 25247.86452557,
+      "x_m": 0.7004378457337128,
+      "y_m": -0.07768413135200443,
+      "theta_rad": -0.022366021533888707,
+      "passou_gate_ekf": null
+    },
+    {
+      "timestamp_monotonic_s": 25248.431993307,
+      "x_m": 0.7502911553409253,
+      "y_m": -0.08480083854054478,
+      "theta_rad": -0.12910169418302275,
+      "passou_gate_ekf": null
+    },
+    {
+      "timestamp_monotonic_s": 25248.968833966,
+      "x_m": 0.7980555085387848,
+      "y_m": -0.09587181697924285,
+      "theta_rad": -0.12910169418302472,
+      "passou_gate_ekf": null
+    },
+    {
+      "timestamp_monotonic_s": 25249.51938152,
+      "x_m": 0.8339123196724618,
+      "y_m": -0.10267542597181617,
+      "theta_rad": -0.24103496740782943,
+      "passou_gate_ekf": null
+    },
+    {
+      "timestamp_monotonic_s": 25250.082097351,
+      "x_m": 0.8638153597740473,
+      "y_m": -0.1073453502413271,
+      "theta_rad": -0.31042146858451525,
+      "passou_gate_ekf": null
+    },
+    {
+      "timestamp_monotonic_s": 25250.630272305,
+      "x_m": 0.8956284430301473,
+      "y_m": -0.1160590023884149,
+      "theta_rad": -0.3104214685845134,
+      "passou_gate_ekf": null
+    },
+    {
+      "timestamp_monotonic_s": 25251.17746563,
+      "x_m": 0.919532983785932,
+      "y_m": -0.12059474171679711,
+      "theta_rad": -0.34411657593053074,
+      "passou_gate_ekf": null
+    },
+    {
+      "timestamp_monotonic_s": 25251.72439146,
+      "x_m": 0.9373942968822061,
+      "y_m": -0.12699579588598425,
+      "theta_rad": -0.3770716735448278,
+      "passou_gate_ekf": null
+    },
+    {
+      "timestamp_monotonic_s": 25252.264318501,
+      "x_m": 0.9572998380741232,
+      "y_m": -0.13144207858694731,
+      "theta_rad": -0.3770716735448314,
+      "passou_gate_ekf": null
+    },
+    {
+      "timestamp_monotonic_s": 25252.819844035,
+      "x_m": 0.9712068799202398,
+      "y_m": -0.13575417634678164,
+      "theta_rad": -0.3770716735448278,
+      "passou_gate_ekf": null
+    },
+    {
+      "timestamp_monotonic_s": 25253.388703996,
+      "x_m": 0.9831144219844226,
+      "y_m": -0.1400215457929064,
+      "theta_rad": -0.3770716735448277,
+      "passou_gate_ekf": null
+    },
+    {
+      "timestamp_monotonic_s": 25253.936223411,
+      "x_m": 0.9911124211121571,
+      "y_m": -0.14020045904774472,
+      "theta_rad": -0.3556103226455605,
+      "passou_gate_ekf": null
+    },
+    {
+      "timestamp_monotonic_s": 25254.504676264,
+      "x_m": 0.9890681930165138,
+      "y_m": -0.14215523051596876,
+      "theta_rad": -0.3653899619545915,
+      "passou_gate_ekf": null
+    },
+    {
+      "timestamp_monotonic_s": 25255.075975593,
+      "x_m": 0.9910676927984475,
+      "y_m": -0.14219995882967834,
+      "theta_rad": -0.34411657593053063,
+      "passou_gate_ekf": null
+    },
+    {
+      "timestamp_monotonic_s": 25255.644762848,
+      "x_m": 0.9930671925803811,
+      "y_m": -0.14224468714338792,
+      "theta_rad": -0.34411657593052875,
+      "passou_gate_ekf": null
+    },
+    {
+      "timestamp_monotonic_s": 25256.203953893,
+      "x_m": 0.9930671925803811,
+      "y_m": -0.14224468714338792,
+      "theta_rad": -0.32086495312006613,
+      "passou_gate_ekf": null
+    },
+    {
+      "timestamp_monotonic_s": 25256.751254351,
+      "x_m": 0.9950666923623148,
+      "y_m": -0.1422894154570975,
+      "theta_rad": -0.3104214685845114,
+      "passou_gate_ekf": null
+    },
+    {
+      "timestamp_monotonic_s": 25257.301062483,
+      "x_m": 0.9950666923623148,
+      "y_m": -0.1422894154570975,
+      "theta_rad": -0.3104214685845114,
+      "passou_gate_ekf": null
+    },
+    {
+      "timestamp_monotonic_s": 25257.862544062,
+      "x_m": 0.9950666923623148,
+      "y_m": -0.1422894154570975,
+      "theta_rad": -0.3104214685845114,
+      "passou_gate_ekf": null
+    },
+    {
+      "timestamp_monotonic_s": 25258.435636301,
+      "x_m": 0.9970661921442484,
+      "y_m": -0.14233414377080705,
+      "theta_rad": -0.30066568053899767,
+      "passou_gate_ekf": null
+    },
+    {
+      "timestamp_monotonic_s": 25258.990365283,
+      "x_m": 0.9970661921442484,
+      "y_m": -0.14233414377080705,
+      "theta_rad": -0.27604011767252934,
+      "passou_gate_ekf": null
+    },
+    {
+      "timestamp_monotonic_s": 25259.545023306,
+      "x_m": 0.9970661921442484,
+      "y_m": -0.14233414377080705,
+      "theta_rad": -0.27604011767252934,
+      "passou_gate_ekf": null
+    }
+  ],
+  "amostras": [
+    {
+      "timestamp_monotonic_s": 25231.246609704,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.0,
+        "y_m": 0.0,
+        "theta_deg": 0.0
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25231.299338047,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.0,
+        "y_m": 0.0,
+        "theta_deg": 0.0
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25231.35216808,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.0,
+        "y_m": 0.0,
+        "theta_deg": 0.0
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25231.406203655,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.0061,
+        "y_m": 0.0059,
+        "theta_deg": 9.67
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25231.46018608,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.0061,
+        "y_m": 0.0059,
+        "theta_deg": 9.67
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25231.513239467,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.0061,
+        "y_m": 0.0059,
+        "theta_deg": 9.67
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25231.609365413,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.0129,
+        "y_m": 0.0072,
+        "theta_deg": 11.15
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25231.673972889,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.0129,
+        "y_m": 0.0072,
+        "theta_deg": 11.15
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25231.729689489,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.0129,
+        "y_m": 0.0072,
+        "theta_deg": 11.15
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25231.795893202,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.0129,
+        "y_m": 0.0072,
+        "theta_deg": 11.15
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25231.849316123,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.0288,
+        "y_m": 0.0104,
+        "theta_deg": 11.15
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25231.903379006,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.0288,
+        "y_m": 0.0104,
+        "theta_deg": 11.15
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25231.956459981,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.0288,
+        "y_m": 0.0104,
+        "theta_deg": 11.15
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25232.010224918,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.0475,
+        "y_m": 0.0139,
+        "theta_deg": 10.33
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25232.089335557,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.0475,
+        "y_m": 0.0139,
+        "theta_deg": 10.33
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25232.163661675,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.0475,
+        "y_m": 0.0139,
+        "theta_deg": 10.33
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25232.219510765,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.0668,
+        "y_m": 0.0172,
+        "theta_deg": 9.23
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25232.278343571,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.0668,
+        "y_m": 0.0172,
+        "theta_deg": 9.23
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25232.346747444,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.0668,
+        "y_m": 0.0172,
+        "theta_deg": 9.23
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25232.401521038,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.0864,
+        "y_m": 0.0202,
+        "theta_deg": 8.1
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25232.457459945,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.0864,
+        "y_m": 0.0202,
+        "theta_deg": 8.1
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25232.511165865,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.0864,
+        "y_m": 0.0202,
+        "theta_deg": 8.1
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25232.565202068,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.0864,
+        "y_m": 0.0202,
+        "theta_deg": 8.1
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25232.646057777,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.1063,
+        "y_m": 0.0229,
+        "theta_deg": 7.02
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25232.720863081,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.1063,
+        "y_m": 0.0229,
+        "theta_deg": 7.02
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25232.810035566,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.1063,
+        "y_m": 0.0229,
+        "theta_deg": 7.02
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25232.867121765,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.1262,
+        "y_m": 0.0251,
+        "theta_deg": 5.89
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25232.921954585,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.1262,
+        "y_m": 0.0251,
+        "theta_deg": 5.89
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25232.976183342,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.1455,
+        "y_m": 0.0269,
+        "theta_deg": 4.79
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25233.03017345,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.1455,
+        "y_m": 0.0269,
+        "theta_deg": 4.79
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25233.084281799,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.1455,
+        "y_m": 0.0269,
+        "theta_deg": 4.79
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25233.138186071,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.1455,
+        "y_m": 0.0269,
+        "theta_deg": 4.79
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25233.205606709,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.1455,
+        "y_m": 0.0269,
+        "theta_deg": 4.79
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25233.259150806,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.1637,
+        "y_m": 0.0283,
+        "theta_deg": 3.82
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25233.345476744,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.1637,
+        "y_m": 0.0283,
+        "theta_deg": 3.82
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25233.404562378,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.1815,
+        "y_m": 0.0294,
+        "theta_deg": 3.31
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25233.458186234,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.1815,
+        "y_m": 0.0294,
+        "theta_deg": 3.31
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25233.512373784,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.1815,
+        "y_m": 0.0294,
+        "theta_deg": 3.31
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25233.566314793,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.1815,
+        "y_m": 0.0294,
+        "theta_deg": 3.31
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25233.619194274,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.1981,
+        "y_m": 0.0303,
+        "theta_deg": 2.89
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25233.673184661,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.1981,
+        "y_m": 0.0303,
+        "theta_deg": 2.89
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25233.727710455,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.1981,
+        "y_m": 0.0303,
+        "theta_deg": 2.89
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25233.782350651,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.2134,
+        "y_m": 0.031,
+        "theta_deg": 1.96
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25233.837949847,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.2134,
+        "y_m": 0.031,
+        "theta_deg": 1.96
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25233.894473819,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.2134,
+        "y_m": 0.031,
+        "theta_deg": 1.96
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25233.949299515,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.2134,
+        "y_m": 0.031,
+        "theta_deg": 1.96
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25234.005540278,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.2281,
+        "y_m": 0.0314,
+        "theta_deg": 1.13
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25234.059251366,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.2281,
+        "y_m": 0.0314,
+        "theta_deg": 1.13
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25234.113192514,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.2281,
+        "y_m": 0.0314,
+        "theta_deg": 1.13
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25234.167168514,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.2281,
+        "y_m": 0.0314,
+        "theta_deg": 1.13
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25234.22123859,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.2423,
+        "y_m": 0.0316,
+        "theta_deg": 0.26
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25234.275827103,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.2423,
+        "y_m": 0.0316,
+        "theta_deg": 0.26
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25234.331885578,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.2423,
+        "y_m": 0.0316,
+        "theta_deg": 0.26
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25234.393983075,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.2423,
+        "y_m": 0.0316,
+        "theta_deg": 0.26
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25234.456652647,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.2423,
+        "y_m": 0.0316,
+        "theta_deg": 0.26
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25234.514230114,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.2423,
+        "y_m": 0.0316,
+        "theta_deg": 0.26
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25234.574350875,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.2423,
+        "y_m": 0.0316,
+        "theta_deg": 0.26
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25234.62842626,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.2685,
+        "y_m": 0.0313,
+        "theta_deg": -1.21
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25234.682292886,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.2685,
+        "y_m": 0.0313,
+        "theta_deg": -1.21
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25234.736437554,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.2685,
+        "y_m": 0.0313,
+        "theta_deg": -1.21
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25234.790165754,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.2685,
+        "y_m": 0.0313,
+        "theta_deg": -1.21
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25234.858136048,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.2685,
+        "y_m": 0.0313,
+        "theta_deg": -1.21
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25234.912429898,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.2812,
+        "y_m": 0.031,
+        "theta_deg": -1.9
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25234.966904568,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.2812,
+        "y_m": 0.031,
+        "theta_deg": -1.9
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25235.024148051,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.2927,
+        "y_m": 0.0305,
+        "theta_deg": -2.54
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25235.086444458,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.2927,
+        "y_m": 0.0305,
+        "theta_deg": -2.54
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25235.147673121,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.2927,
+        "y_m": 0.0305,
+        "theta_deg": -2.54
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25235.203206106,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.2927,
+        "y_m": 0.0305,
+        "theta_deg": -2.54
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25235.25724615,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.2927,
+        "y_m": 0.0305,
+        "theta_deg": -2.54
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25235.311415681,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.2927,
+        "y_m": 0.0305,
+        "theta_deg": -2.54
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25235.365263939,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.2927,
+        "y_m": 0.0305,
+        "theta_deg": -2.54
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25235.459092645,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.3141,
+        "y_m": 0.0294,
+        "theta_deg": -3.8
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25235.530174745,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.3141,
+        "y_m": 0.0294,
+        "theta_deg": -3.8
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25235.587240271,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.3141,
+        "y_m": 0.0294,
+        "theta_deg": -3.8
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25235.642255239,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.3141,
+        "y_m": 0.0294,
+        "theta_deg": -3.8
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25235.695516546,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.3244,
+        "y_m": 0.0286,
+        "theta_deg": -4.39
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25235.750241739,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.3244,
+        "y_m": 0.0286,
+        "theta_deg": -4.39
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25235.804379981,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.3244,
+        "y_m": 0.0286,
+        "theta_deg": -4.39
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25235.858354653,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.3337,
+        "y_m": 0.0279,
+        "theta_deg": -4.88
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25235.912170295,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.3337,
+        "y_m": 0.0279,
+        "theta_deg": -4.88
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25235.971359295,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.3337,
+        "y_m": 0.0279,
+        "theta_deg": -4.88
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25236.025331592,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.3337,
+        "y_m": 0.0279,
+        "theta_deg": -4.88
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25236.080571451,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.3426,
+        "y_m": 0.0271,
+        "theta_deg": -5.34
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25236.136062461,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.3426,
+        "y_m": 0.0271,
+        "theta_deg": -5.34
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25236.193639439,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.3426,
+        "y_m": 0.0271,
+        "theta_deg": -5.34
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25236.248432938,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.3426,
+        "y_m": 0.0271,
+        "theta_deg": -5.34
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25236.302218967,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.3511,
+        "y_m": 0.0263,
+        "theta_deg": -5.78
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25236.356201042,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.3511,
+        "y_m": 0.0263,
+        "theta_deg": -5.78
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25236.410163352,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.3511,
+        "y_m": 0.0263,
+        "theta_deg": -5.78
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25236.464283924,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.3591,
+        "y_m": 0.0254,
+        "theta_deg": -6.29
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25236.526368849,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.3591,
+        "y_m": 0.0254,
+        "theta_deg": -6.29
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25236.586955315,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.3591,
+        "y_m": 0.0254,
+        "theta_deg": -6.29
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25236.648443232,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.3591,
+        "y_m": 0.0254,
+        "theta_deg": -6.29
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25236.705585095,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.3665,
+        "y_m": 0.0246,
+        "theta_deg": -6.71
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25236.759577647,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.3665,
+        "y_m": 0.0246,
+        "theta_deg": -6.71
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25236.813278049,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.3665,
+        "y_m": 0.0246,
+        "theta_deg": -6.71
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25236.867328779,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.3736,
+        "y_m": 0.0237,
+        "theta_deg": -7.07
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25236.921295489,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.3736,
+        "y_m": 0.0237,
+        "theta_deg": -7.07
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25236.975171545,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.3736,
+        "y_m": 0.0237,
+        "theta_deg": -7.07
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25237.029207677,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.3736,
+        "y_m": 0.0237,
+        "theta_deg": -7.07
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25237.091554649,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.3736,
+        "y_m": 0.0237,
+        "theta_deg": -7.07
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25237.146314833,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.3807,
+        "y_m": 0.0228,
+        "theta_deg": -7.42
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25237.200917594,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.3807,
+        "y_m": 0.0228,
+        "theta_deg": -7.42
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25237.260415085,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.3807,
+        "y_m": 0.0228,
+        "theta_deg": -7.42
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25237.317061071,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.3872,
+        "y_m": 0.0219,
+        "theta_deg": -7.77
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25237.37148301,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.3872,
+        "y_m": 0.0219,
+        "theta_deg": -7.77
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25237.425204226,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.3872,
+        "y_m": 0.0219,
+        "theta_deg": -7.77
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25237.479273953,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.3932,
+        "y_m": 0.0211,
+        "theta_deg": -8.1
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25237.53330827,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.3932,
+        "y_m": 0.0211,
+        "theta_deg": -8.1
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25237.587296491,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.3932,
+        "y_m": 0.0211,
+        "theta_deg": -8.1
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25237.648532348,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.3932,
+        "y_m": 0.0211,
+        "theta_deg": -8.1
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25237.705519162,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.3932,
+        "y_m": 0.0211,
+        "theta_deg": -8.1
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25237.759238631,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.3992,
+        "y_m": 0.0202,
+        "theta_deg": -8.43
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25237.817162515,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.4047,
+        "y_m": 0.0194,
+        "theta_deg": -8.72
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25237.871492891,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.4047,
+        "y_m": 0.0194,
+        "theta_deg": -8.72
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25237.926715499,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.4047,
+        "y_m": 0.0194,
+        "theta_deg": -8.72
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25237.981322729,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.4098,
+        "y_m": 0.0186,
+        "theta_deg": -9.01
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25238.035298029,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.4098,
+        "y_m": 0.0186,
+        "theta_deg": -9.01
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25238.089271444,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.4098,
+        "y_m": 0.0186,
+        "theta_deg": -9.01
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25238.143292281,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.4098,
+        "y_m": 0.0186,
+        "theta_deg": -9.01
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25238.208614798,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.4098,
+        "y_m": 0.0186,
+        "theta_deg": -9.01
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25238.274566172,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.4144,
+        "y_m": 0.0179,
+        "theta_deg": -9.34
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25238.329144348,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.4144,
+        "y_m": 0.0179,
+        "theta_deg": -9.34
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25238.390952908,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.4188,
+        "y_m": 0.0171,
+        "theta_deg": -9.65
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25238.445608748,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.4188,
+        "y_m": 0.0171,
+        "theta_deg": -9.65
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25238.501832958,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.4188,
+        "y_m": 0.0171,
+        "theta_deg": -9.65
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25238.556183589,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.4188,
+        "y_m": 0.0171,
+        "theta_deg": -9.65
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25238.610322459,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.4231,
+        "y_m": 0.0164,
+        "theta_deg": -9.94
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25238.669202339,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.4231,
+        "y_m": 0.0164,
+        "theta_deg": -9.94
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25238.744972857,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.4231,
+        "y_m": 0.0164,
+        "theta_deg": -9.94
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25238.815897604,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.4266,
+        "y_m": 0.0158,
+        "theta_deg": -10.27
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25238.91176227,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.4266,
+        "y_m": 0.0158,
+        "theta_deg": -10.27
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25238.977604341,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.4266,
+        "y_m": 0.0158,
+        "theta_deg": -10.27
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25239.049448277,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.4273,
+        "y_m": 0.0156,
+        "theta_deg": -10.02
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25239.108341356,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.4273,
+        "y_m": 0.0156,
+        "theta_deg": -10.02
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25239.167288074,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.4273,
+        "y_m": 0.0156,
+        "theta_deg": -10.02
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25239.22648322,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.428,
+        "y_m": 0.0155,
+        "theta_deg": -9.58
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25239.285537145,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.428,
+        "y_m": 0.0155,
+        "theta_deg": -9.58
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25239.345487561,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.428,
+        "y_m": 0.0155,
+        "theta_deg": -9.58
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25239.410985521,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.428,
+        "y_m": 0.0155,
+        "theta_deg": -9.58
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25239.478416844,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.4287,
+        "y_m": 0.0154,
+        "theta_deg": -9.1
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25239.543135997,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.4287,
+        "y_m": 0.0154,
+        "theta_deg": -9.1
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25239.602489544,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.4287,
+        "y_m": 0.0154,
+        "theta_deg": -9.1
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25239.661190558,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.4294,
+        "y_m": 0.0153,
+        "theta_deg": -8.63
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25239.720365868,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.4294,
+        "y_m": 0.0153,
+        "theta_deg": -8.63
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25239.779165988,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.4299,
+        "y_m": 0.0152,
+        "theta_deg": -8.3
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25239.838959469,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.4299,
+        "y_m": 0.0152,
+        "theta_deg": -8.3
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25239.924766481,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.4299,
+        "y_m": 0.0152,
+        "theta_deg": -8.3
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25239.98560319,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.4299,
+        "y_m": 0.0152,
+        "theta_deg": -8.3
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25240.047100675,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.4303,
+        "y_m": 0.0152,
+        "theta_deg": -8.01
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25240.106983693,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.4303,
+        "y_m": 0.0152,
+        "theta_deg": -8.01
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25240.166648037,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.4303,
+        "y_m": 0.0152,
+        "theta_deg": -8.01
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25240.226203008,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.4307,
+        "y_m": 0.0151,
+        "theta_deg": -7.77
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25240.285261822,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.4307,
+        "y_m": 0.0151,
+        "theta_deg": -7.77
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25240.344236197,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.4307,
+        "y_m": 0.0151,
+        "theta_deg": -7.77
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25240.448094271,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.4307,
+        "y_m": 0.0151,
+        "theta_deg": -7.77
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25240.510539301,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.4312,
+        "y_m": 0.015,
+        "theta_deg": -7.42
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25240.602301802,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.4312,
+        "y_m": 0.015,
+        "theta_deg": -7.42
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25240.66628503,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.4318,
+        "y_m": 0.015,
+        "theta_deg": -7.09
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25240.728842016,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.4318,
+        "y_m": 0.015,
+        "theta_deg": -7.09
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25240.789440705,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.4318,
+        "y_m": 0.015,
+        "theta_deg": -7.09
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25240.84829586,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.4323,
+        "y_m": 0.0149,
+        "theta_deg": -6.73
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25240.90729475,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.4323,
+        "y_m": 0.0149,
+        "theta_deg": -6.73
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25240.967308233,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.4323,
+        "y_m": 0.0149,
+        "theta_deg": -6.73
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25241.027249849,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.4329,
+        "y_m": 0.0148,
+        "theta_deg": -6.36
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25241.08699039,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.4329,
+        "y_m": 0.0148,
+        "theta_deg": -6.36
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25241.149683009,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.4329,
+        "y_m": 0.0148,
+        "theta_deg": -6.36
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25241.217626832,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.4333,
+        "y_m": 0.0148,
+        "theta_deg": -6.05
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25241.27843812,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.4333,
+        "y_m": 0.0148,
+        "theta_deg": -6.05
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25241.337227414,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.4333,
+        "y_m": 0.0148,
+        "theta_deg": -6.05
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25241.396295657,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.4333,
+        "y_m": 0.0148,
+        "theta_deg": -6.05
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25241.45526193,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.4338,
+        "y_m": 0.0147,
+        "theta_deg": -5.76
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25241.514454841,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.4338,
+        "y_m": 0.0147,
+        "theta_deg": -5.76
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25241.574442901,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.4338,
+        "y_m": 0.0147,
+        "theta_deg": -5.76
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25241.653400655,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.4339,
+        "y_m": 0.0147,
+        "theta_deg": -5.65
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25241.724666859,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.4339,
+        "y_m": 0.0147,
+        "theta_deg": -5.65
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25241.78733657,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.4339,
+        "y_m": 0.0147,
+        "theta_deg": -5.65
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25241.849167898,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.4339,
+        "y_m": 0.0147,
+        "theta_deg": -5.65
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25241.908270084,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.4343,
+        "y_m": 0.0147,
+        "theta_deg": -5.39
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25241.967240059,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.4343,
+        "y_m": 0.0147,
+        "theta_deg": -5.39
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25242.025285257,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.4347,
+        "y_m": 0.0147,
+        "theta_deg": -5.17
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25242.089671892,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.4347,
+        "y_m": 0.0147,
+        "theta_deg": -5.17
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25242.163930472,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.4347,
+        "y_m": 0.0147,
+        "theta_deg": -5.17
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25242.257474012,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.4347,
+        "y_m": 0.0147,
+        "theta_deg": -5.17
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25242.320761894,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.4351,
+        "y_m": 0.0146,
+        "theta_deg": -4.9
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25242.383709296,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.4351,
+        "y_m": 0.0146,
+        "theta_deg": -4.9
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25242.442253724,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.4351,
+        "y_m": 0.0146,
+        "theta_deg": -4.9
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25242.501273706,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.4354,
+        "y_m": 0.0146,
+        "theta_deg": -4.66
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25242.560403969,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.4354,
+        "y_m": 0.0146,
+        "theta_deg": -4.66
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25242.619991625,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.4354,
+        "y_m": 0.0146,
+        "theta_deg": -4.66
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25242.679418786,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.4356,
+        "y_m": 0.0146,
+        "theta_deg": -4.53
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25242.751806371,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.4356,
+        "y_m": 0.0146,
+        "theta_deg": -4.53
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25242.813608226,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.4356,
+        "y_m": 0.0146,
+        "theta_deg": -4.53
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25242.873335916,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.4361,
+        "y_m": 0.0145,
+        "theta_deg": -4.24
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25242.93609691,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.4361,
+        "y_m": 0.0145,
+        "theta_deg": -4.24
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25242.99625748,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.4361,
+        "y_m": 0.0145,
+        "theta_deg": -4.24
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25243.055249455,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.4361,
+        "y_m": 0.0145,
+        "theta_deg": -4.24
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25243.114265666,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.4361,
+        "y_m": 0.0145,
+        "theta_deg": -4.24
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25243.173330696,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.4364,
+        "y_m": 0.0145,
+        "theta_deg": -4.04
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25243.260351769,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.4368,
+        "y_m": 0.0145,
+        "theta_deg": -3.8
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25243.354678096,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.4368,
+        "y_m": 0.0145,
+        "theta_deg": -3.8
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25243.416159098,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.4368,
+        "y_m": 0.0145,
+        "theta_deg": -3.8
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25243.478386709,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.4369,
+        "y_m": 0.0145,
+        "theta_deg": -3.69
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25243.537430787,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.4369,
+        "y_m": 0.0145,
+        "theta_deg": -3.69
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25243.596339999,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.4369,
+        "y_m": 0.0145,
+        "theta_deg": -3.69
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25243.655264786,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.4369,
+        "y_m": 0.0145,
+        "theta_deg": -3.69
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25243.715314727,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.4372,
+        "y_m": 0.0145,
+        "theta_deg": -3.51
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25243.806870775,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.4372,
+        "y_m": 0.0145,
+        "theta_deg": -3.51
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25243.868513391,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.4372,
+        "y_m": 0.0145,
+        "theta_deg": -3.51
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25243.928114387,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.4375,
+        "y_m": 0.0144,
+        "theta_deg": -3.31
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25243.989859601,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.4375,
+        "y_m": 0.0144,
+        "theta_deg": -3.31
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25244.050699872,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.4375,
+        "y_m": 0.0144,
+        "theta_deg": -3.31
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25244.10932378,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.4377,
+        "y_m": 0.0144,
+        "theta_deg": -3.16
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25244.168359127,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.4377,
+        "y_m": 0.0144,
+        "theta_deg": -3.16
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25244.227364442,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.4377,
+        "y_m": 0.0144,
+        "theta_deg": -3.16
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25244.296113473,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.4377,
+        "y_m": 0.0144,
+        "theta_deg": -3.16
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25244.373403471,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.431,
+        "y_m": 0.0144,
+        "theta_deg": -0.95
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25244.909477549,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.4384,
+        "y_m": 0.0144,
+        "theta_deg": -0.64
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25244.967818108,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.4384,
+        "y_m": 0.0144,
+        "theta_deg": -0.64
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25245.028199099,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.4384,
+        "y_m": 0.0144,
+        "theta_deg": -0.64
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25245.085365895,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.4384,
+        "y_m": 0.0144,
+        "theta_deg": -0.64
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25245.140623074,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.4384,
+        "y_m": 0.0144,
+        "theta_deg": -0.64
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25245.197045285,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.4453,
+        "y_m": 0.0146,
+        "theta_deg": 3.38
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25245.251290385,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.4453,
+        "y_m": 0.0146,
+        "theta_deg": 3.38
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25245.305288453,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.4453,
+        "y_m": 0.0146,
+        "theta_deg": 3.38
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25245.359350706,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.4453,
+        "y_m": 0.0146,
+        "theta_deg": 3.38
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25245.414860363,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.4602,
+        "y_m": 0.0159,
+        "theta_deg": 5.74
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25245.468242286,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.4602,
+        "y_m": 0.0159,
+        "theta_deg": 5.74
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25245.557731712,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.4602,
+        "y_m": 0.0159,
+        "theta_deg": 5.74
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25245.611176143,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.4786,
+        "y_m": 0.0178,
+        "theta_deg": 6.01
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25245.666322692,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.4786,
+        "y_m": 0.0178,
+        "theta_deg": 6.01
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25245.72034744,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.4786,
+        "y_m": 0.0178,
+        "theta_deg": 6.01
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25245.774655467,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.4786,
+        "y_m": 0.0178,
+        "theta_deg": 6.01
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25245.828395051,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.4981,
+        "y_m": 0.0198,
+        "theta_deg": 5.56
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25245.882357919,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.4981,
+        "y_m": 0.0198,
+        "theta_deg": 5.56
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25245.937819874,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.4981,
+        "y_m": 0.0198,
+        "theta_deg": 5.56
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25246.022967018,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.5179,
+        "y_m": 0.0216,
+        "theta_deg": 4.88
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25246.077782446,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.5179,
+        "y_m": 0.0216,
+        "theta_deg": 4.88
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25246.134953642,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.5179,
+        "y_m": 0.0216,
+        "theta_deg": 4.88
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25246.194181823,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.5179,
+        "y_m": 0.0216,
+        "theta_deg": 4.88
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25246.248587069,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.5377,
+        "y_m": 0.0232,
+        "theta_deg": 4.13
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25246.302256252,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.5377,
+        "y_m": 0.0232,
+        "theta_deg": 4.13
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25246.356643759,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.5377,
+        "y_m": 0.0232,
+        "theta_deg": 4.13
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25246.410369584,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.5377,
+        "y_m": 0.0232,
+        "theta_deg": 4.13
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25246.464289289,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.5576,
+        "y_m": 0.0245,
+        "theta_deg": 3.36
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25246.560980045,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.5576,
+        "y_m": 0.0245,
+        "theta_deg": 3.36
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25246.615353653,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.5776,
+        "y_m": 0.0255,
+        "theta_deg": 2.65
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25246.672144002,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.5776,
+        "y_m": 0.0255,
+        "theta_deg": 2.65
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25246.731350601,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.5776,
+        "y_m": 0.0255,
+        "theta_deg": 2.65
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25246.784757178,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.5776,
+        "y_m": 0.0255,
+        "theta_deg": 2.65
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25246.839411271,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.5976,
+        "y_m": 0.0263,
+        "theta_deg": 1.94
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25246.893301643,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.5976,
+        "y_m": 0.0263,
+        "theta_deg": 1.94
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25246.947245864,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.5976,
+        "y_m": 0.0263,
+        "theta_deg": 1.94
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25247.001337031,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.5976,
+        "y_m": 0.0263,
+        "theta_deg": 1.94
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25247.06071181,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.5976,
+        "y_m": 0.0263,
+        "theta_deg": 1.94
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25247.117674737,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.6175,
+        "y_m": 0.0269,
+        "theta_deg": 1.39
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25247.171554353,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.6175,
+        "y_m": 0.0269,
+        "theta_deg": 1.39
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25247.22826138,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.6376,
+        "y_m": 0.0273,
+        "theta_deg": 0.82
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25247.285549701,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.6376,
+        "y_m": 0.0273,
+        "theta_deg": 0.82
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25247.341147918,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.6376,
+        "y_m": 0.0273,
+        "theta_deg": 0.82
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25247.395402934,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.6567,
+        "y_m": 0.0275,
+        "theta_deg": 0.4
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25247.44946826,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.6567,
+        "y_m": 0.0275,
+        "theta_deg": 0.4
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25247.503321896,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.6567,
+        "y_m": 0.0275,
+        "theta_deg": 0.4
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25247.557881004,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.6567,
+        "y_m": 0.0275,
+        "theta_deg": 0.4
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25247.644882102,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.6744,
+        "y_m": 0.0275,
+        "theta_deg": -0.24
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25247.706663353,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.6744,
+        "y_m": 0.0275,
+        "theta_deg": -0.24
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25247.766068443,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.6744,
+        "y_m": 0.0275,
+        "theta_deg": -0.24
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25247.828676483,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.6744,
+        "y_m": 0.0275,
+        "theta_deg": -0.24
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25247.888347182,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.6914,
+        "y_m": 0.0273,
+        "theta_deg": -0.77
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25247.943407615,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.6914,
+        "y_m": 0.0273,
+        "theta_deg": -0.77
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25247.997289327,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.7077,
+        "y_m": 0.0271,
+        "theta_deg": -1.19
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25248.051357167,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.7077,
+        "y_m": 0.0271,
+        "theta_deg": -1.19
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25248.105349578,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.7077,
+        "y_m": 0.0271,
+        "theta_deg": -1.19
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25248.159490263,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.7077,
+        "y_m": 0.0271,
+        "theta_deg": -1.19
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25248.241318659,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.7231,
+        "y_m": 0.0267,
+        "theta_deg": -1.55
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25248.297853316,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.7231,
+        "y_m": 0.0267,
+        "theta_deg": -1.55
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25248.352493161,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.7231,
+        "y_m": 0.0267,
+        "theta_deg": -1.55
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25248.405477684,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.7231,
+        "y_m": 0.0267,
+        "theta_deg": -1.55
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25248.461054668,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.7231,
+        "y_m": 0.0267,
+        "theta_deg": -1.55
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25248.515293202,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.7377,
+        "y_m": 0.026,
+        "theta_deg": -2.01
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25248.569294064,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.7377,
+        "y_m": 0.026,
+        "theta_deg": -2.01
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25248.623471137,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.7518,
+        "y_m": 0.0257,
+        "theta_deg": -2.34
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25248.67630508,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.7518,
+        "y_m": 0.0257,
+        "theta_deg": -2.34
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25248.729314466,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.7518,
+        "y_m": 0.0257,
+        "theta_deg": -2.34
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25248.788622266,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.7518,
+        "y_m": 0.0257,
+        "theta_deg": -2.34
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25248.877175461,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.7651,
+        "y_m": 0.0251,
+        "theta_deg": -2.83
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25248.936996389,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.7651,
+        "y_m": 0.0251,
+        "theta_deg": -2.83
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25248.990394166,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.7651,
+        "y_m": 0.0251,
+        "theta_deg": -2.83
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25249.045315614,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.7775,
+        "y_m": 0.0244,
+        "theta_deg": -3.14
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25249.098353496,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.7775,
+        "y_m": 0.0244,
+        "theta_deg": -3.14
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25249.152372935,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.7775,
+        "y_m": 0.0244,
+        "theta_deg": -3.14
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25249.206348445,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.7775,
+        "y_m": 0.0244,
+        "theta_deg": -3.14
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25249.260711646,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.7775,
+        "y_m": 0.0244,
+        "theta_deg": -3.14
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25249.326577043,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.7892,
+        "y_m": 0.0238,
+        "theta_deg": -3.42
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25249.384705562,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.7892,
+        "y_m": 0.0238,
+        "theta_deg": -3.42
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25249.443600946,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.8003,
+        "y_m": 0.0231,
+        "theta_deg": -3.78
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25249.505380591,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.8003,
+        "y_m": 0.0231,
+        "theta_deg": -3.78
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25249.55926335,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.8003,
+        "y_m": 0.0231,
+        "theta_deg": -3.78
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25249.613276783,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.8003,
+        "y_m": 0.0231,
+        "theta_deg": -3.78
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25249.666343858,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.8003,
+        "y_m": 0.0231,
+        "theta_deg": -3.78
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25249.719342559,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.8109,
+        "y_m": 0.0223,
+        "theta_deg": -4.08
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25249.773507339,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.8109,
+        "y_m": 0.0223,
+        "theta_deg": -4.08
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25249.850158563,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.8211,
+        "y_m": 0.0216,
+        "theta_deg": -4.33
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25249.925173321,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.8211,
+        "y_m": 0.0216,
+        "theta_deg": -4.33
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25249.985171019,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.8211,
+        "y_m": 0.0216,
+        "theta_deg": -4.33
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25250.040458718,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.8306,
+        "y_m": 0.0209,
+        "theta_deg": -4.6
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25250.094479345,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.8306,
+        "y_m": 0.0209,
+        "theta_deg": -4.6
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25250.148838845,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.8306,
+        "y_m": 0.0209,
+        "theta_deg": -4.6
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25250.202551889,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.8306,
+        "y_m": 0.0209,
+        "theta_deg": -4.6
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25250.256624199,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.8396,
+        "y_m": 0.0201,
+        "theta_deg": -4.92
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25250.310396747,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.8396,
+        "y_m": 0.0201,
+        "theta_deg": -4.92
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25250.364916045,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.8396,
+        "y_m": 0.0201,
+        "theta_deg": -4.92
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25250.419815912,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.8396,
+        "y_m": 0.0201,
+        "theta_deg": -4.92
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25250.480934224,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.8396,
+        "y_m": 0.0201,
+        "theta_deg": -4.92
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25250.54036739,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.8481,
+        "y_m": 0.0193,
+        "theta_deg": -5.17
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25250.601620776,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.8481,
+        "y_m": 0.0193,
+        "theta_deg": -5.17
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25250.664958874,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.8481,
+        "y_m": 0.0193,
+        "theta_deg": -5.17
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25250.7195939,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.8563,
+        "y_m": 0.0186,
+        "theta_deg": -5.34
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25250.772341867,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.8563,
+        "y_m": 0.0186,
+        "theta_deg": -5.34
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25250.82534818,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.8563,
+        "y_m": 0.0186,
+        "theta_deg": -5.34
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25250.878356309,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.8641,
+        "y_m": 0.0178,
+        "theta_deg": -5.56
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25250.938614378,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.8641,
+        "y_m": 0.0178,
+        "theta_deg": -5.56
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25250.991312688,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.8641,
+        "y_m": 0.0178,
+        "theta_deg": -5.56
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25251.045574479,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.8641,
+        "y_m": 0.0178,
+        "theta_deg": -5.56
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25251.100091682,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.8713,
+        "y_m": 0.0171,
+        "theta_deg": -5.81
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25251.156449778,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.8713,
+        "y_m": 0.0171,
+        "theta_deg": -5.81
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25251.211235593,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.8713,
+        "y_m": 0.0171,
+        "theta_deg": -5.81
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25251.264353513,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.8713,
+        "y_m": 0.0171,
+        "theta_deg": -5.81
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25251.318456693,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.8713,
+        "y_m": 0.0171,
+        "theta_deg": -5.81
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25251.371373748,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.8782,
+        "y_m": 0.0164,
+        "theta_deg": -5.96
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25251.424374264,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.8848,
+        "y_m": 0.0157,
+        "theta_deg": -6.14
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25251.484057673,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.8848,
+        "y_m": 0.0157,
+        "theta_deg": -6.14
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25251.53935983,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.8848,
+        "y_m": 0.0157,
+        "theta_deg": -6.14
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25251.593392958,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.8848,
+        "y_m": 0.0157,
+        "theta_deg": -6.14
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25251.649325159,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.8848,
+        "y_m": 0.0157,
+        "theta_deg": -6.14
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25251.704120682,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.8848,
+        "y_m": 0.0157,
+        "theta_deg": -6.14
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25251.758833442,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.8848,
+        "y_m": 0.0157,
+        "theta_deg": -6.14
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25251.812378306,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.8848,
+        "y_m": 0.0157,
+        "theta_deg": -6.14
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25251.865723072,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.8848,
+        "y_m": 0.0157,
+        "theta_deg": -6.14
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25251.918375217,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.8968,
+        "y_m": 0.0144,
+        "theta_deg": -6.49
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25251.972471832,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.8968,
+        "y_m": 0.0144,
+        "theta_deg": -6.49
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25252.027915907,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.8968,
+        "y_m": 0.0144,
+        "theta_deg": -6.49
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25252.084492678,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.8968,
+        "y_m": 0.0144,
+        "theta_deg": -6.49
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25252.139316068,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.9025,
+        "y_m": 0.0137,
+        "theta_deg": -6.67
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25252.193900249,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.9078,
+        "y_m": 0.0131,
+        "theta_deg": -6.76
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25252.249584021,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.9078,
+        "y_m": 0.0131,
+        "theta_deg": -6.76
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25252.303315084,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.9078,
+        "y_m": 0.0131,
+        "theta_deg": -6.76
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25252.357282142,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.9078,
+        "y_m": 0.0131,
+        "theta_deg": -6.76
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25252.411414097,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.9127,
+        "y_m": 0.0125,
+        "theta_deg": -6.89
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25252.464312364,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.9127,
+        "y_m": 0.0125,
+        "theta_deg": -6.89
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25252.518368191,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.9127,
+        "y_m": 0.0125,
+        "theta_deg": -6.89
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25252.575036385,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.9127,
+        "y_m": 0.0125,
+        "theta_deg": -6.89
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25252.628371165,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.9175,
+        "y_m": 0.0119,
+        "theta_deg": -7.33
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25252.68136316,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.9175,
+        "y_m": 0.0119,
+        "theta_deg": -7.33
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25252.739249746,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.9175,
+        "y_m": 0.0119,
+        "theta_deg": -7.33
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25252.803264961,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.9217,
+        "y_m": 0.0114,
+        "theta_deg": -7.44
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25252.860922605,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.9217,
+        "y_m": 0.0114,
+        "theta_deg": -7.44
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25252.919319876,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.9217,
+        "y_m": 0.0114,
+        "theta_deg": -7.44
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25252.976300473,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.9217,
+        "y_m": 0.0114,
+        "theta_deg": -7.44
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25253.03434148,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.9254,
+        "y_m": 0.0109,
+        "theta_deg": -7.48
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25253.091487183,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.9254,
+        "y_m": 0.0109,
+        "theta_deg": -7.48
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25253.194292179,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.9265,
+        "y_m": 0.0108,
+        "theta_deg": -7.18
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25253.287489092,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.9265,
+        "y_m": 0.0108,
+        "theta_deg": -7.18
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25253.348075976,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.9265,
+        "y_m": 0.0108,
+        "theta_deg": -7.18
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25253.4065646,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.9266,
+        "y_m": 0.0107,
+        "theta_deg": -7.07
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25253.466323788,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.9266,
+        "y_m": 0.0107,
+        "theta_deg": -7.07
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25253.525468017,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.9266,
+        "y_m": 0.0107,
+        "theta_deg": -7.07
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25253.584430798,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.9271,
+        "y_m": 0.0107,
+        "theta_deg": -6.76
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25253.64134288,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.9271,
+        "y_m": 0.0107,
+        "theta_deg": -6.76
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25253.742445688,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.9271,
+        "y_m": 0.0107,
+        "theta_deg": -6.76
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25253.801418177,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.9276,
+        "y_m": 0.0106,
+        "theta_deg": -6.45
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25253.869980519,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.9276,
+        "y_m": 0.0106,
+        "theta_deg": -6.45
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25253.931111402,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.9276,
+        "y_m": 0.0106,
+        "theta_deg": -6.45
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25253.988384357,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.9276,
+        "y_m": 0.0106,
+        "theta_deg": -6.45
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25254.045385837,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.928,
+        "y_m": 0.0106,
+        "theta_deg": -6.16
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25254.103370202,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.928,
+        "y_m": 0.0106,
+        "theta_deg": -6.16
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25254.160423854,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.928,
+        "y_m": 0.0106,
+        "theta_deg": -6.16
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25254.257891111,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.928,
+        "y_m": 0.0106,
+        "theta_deg": -6.16
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25254.314558187,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.9282,
+        "y_m": 0.0106,
+        "theta_deg": -6.05
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25254.407145171,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.9282,
+        "y_m": 0.0106,
+        "theta_deg": -6.05
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25254.466440539,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.9287,
+        "y_m": 0.0105,
+        "theta_deg": -5.74
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25254.533277297,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.9287,
+        "y_m": 0.0105,
+        "theta_deg": -5.74
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25254.59337438,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.9292,
+        "y_m": 0.0105,
+        "theta_deg": -5.41
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25254.650453314,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.9292,
+        "y_m": 0.0105,
+        "theta_deg": -5.41
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25254.70744774,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.9292,
+        "y_m": 0.0105,
+        "theta_deg": -5.41
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25254.764489099,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.9292,
+        "y_m": 0.0105,
+        "theta_deg": -5.41
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25254.840421998,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.9296,
+        "y_m": 0.0104,
+        "theta_deg": -5.12
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25254.922272184,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.9296,
+        "y_m": 0.0104,
+        "theta_deg": -5.12
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25254.983734118,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.9299,
+        "y_m": 0.0104,
+        "theta_deg": -4.92
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25255.050681435,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.9299,
+        "y_m": 0.0104,
+        "theta_deg": -4.92
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25255.113635122,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.9299,
+        "y_m": 0.0104,
+        "theta_deg": -4.92
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25255.172396548,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.9299,
+        "y_m": 0.0104,
+        "theta_deg": -4.92
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25255.231288998,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.9301,
+        "y_m": 0.0104,
+        "theta_deg": -4.77
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25255.289366741,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.9301,
+        "y_m": 0.0104,
+        "theta_deg": -4.77
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25255.346365148,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.9301,
+        "y_m": 0.0104,
+        "theta_deg": -4.77
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25255.44991822,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.9305,
+        "y_m": 0.0103,
+        "theta_deg": -4.53
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25255.507083828,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.9305,
+        "y_m": 0.0103,
+        "theta_deg": -4.53
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25255.563640904,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.9305,
+        "y_m": 0.0103,
+        "theta_deg": -4.53
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25255.628084458,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.9305,
+        "y_m": 0.0103,
+        "theta_deg": -4.53
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25255.68543843,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.9306,
+        "y_m": 0.0103,
+        "theta_deg": -4.46
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25255.742373979,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.9306,
+        "y_m": 0.0103,
+        "theta_deg": -4.46
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25255.799448863,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.9309,
+        "y_m": 0.0103,
+        "theta_deg": -4.26
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25255.856377916,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.9309,
+        "y_m": 0.0103,
+        "theta_deg": -4.26
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25255.955372197,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.9309,
+        "y_m": 0.0103,
+        "theta_deg": -4.26
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25256.015390498,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.9309,
+        "y_m": 0.0103,
+        "theta_deg": -4.26
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25256.105348981,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.9312,
+        "y_m": 0.0103,
+        "theta_deg": -4.08
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25256.164879576,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.9312,
+        "y_m": 0.0103,
+        "theta_deg": -4.08
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25256.223547763,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.9315,
+        "y_m": 0.0103,
+        "theta_deg": -3.89
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25256.282353119,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.9315,
+        "y_m": 0.0103,
+        "theta_deg": -3.89
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25256.340394126,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.9315,
+        "y_m": 0.0103,
+        "theta_deg": -3.89
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25256.398469006,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.9315,
+        "y_m": 0.0103,
+        "theta_deg": -3.89
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25256.456437517,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.9318,
+        "y_m": 0.0103,
+        "theta_deg": -3.69
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25256.514379348,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.9318,
+        "y_m": 0.0103,
+        "theta_deg": -3.69
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25256.603813318,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.9318,
+        "y_m": 0.0103,
+        "theta_deg": -3.69
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25256.665899498,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.932,
+        "y_m": 0.0102,
+        "theta_deg": -3.53
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25256.72498534,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.932,
+        "y_m": 0.0102,
+        "theta_deg": -3.53
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25256.785565379,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.932,
+        "y_m": 0.0102,
+        "theta_deg": -3.53
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25256.842381778,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.9323,
+        "y_m": 0.0102,
+        "theta_deg": -3.31
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25256.900476702,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.9323,
+        "y_m": 0.0102,
+        "theta_deg": -3.31
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25256.958428451,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.9323,
+        "y_m": 0.0102,
+        "theta_deg": -3.31
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25257.019069463,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.9323,
+        "y_m": 0.0102,
+        "theta_deg": -3.31
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25257.143217309,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.9326,
+        "y_m": 0.0102,
+        "theta_deg": -3.18
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25257.204650956,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.9326,
+        "y_m": 0.0102,
+        "theta_deg": -3.18
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25257.274147504,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.9328,
+        "y_m": 0.0102,
+        "theta_deg": -3.0
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25257.338063193,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.9328,
+        "y_m": 0.0102,
+        "theta_deg": -3.0
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25257.396383847,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.9328,
+        "y_m": 0.0102,
+        "theta_deg": -3.0
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25257.453522915,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.9328,
+        "y_m": 0.0102,
+        "theta_deg": -3.0
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25257.510469219,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.9331,
+        "y_m": 0.0102,
+        "theta_deg": -2.85
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25257.569481936,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.9331,
+        "y_m": 0.0102,
+        "theta_deg": -2.85
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25257.673044646,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.9331,
+        "y_m": 0.0102,
+        "theta_deg": -2.85
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25257.764624719,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.9333,
+        "y_m": 0.0102,
+        "theta_deg": -2.72
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25257.829071137,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.9333,
+        "y_m": 0.0102,
+        "theta_deg": -2.72
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25257.887267332,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.9333,
+        "y_m": 0.0102,
+        "theta_deg": -2.67
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25257.946415403,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.9333,
+        "y_m": 0.0102,
+        "theta_deg": -2.67
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25258.003386012,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.9333,
+        "y_m": 0.0102,
+        "theta_deg": -2.67
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25258.060422901,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.9333,
+        "y_m": 0.0102,
+        "theta_deg": -2.67
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25258.117394069,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.9333,
+        "y_m": 0.0102,
+        "theta_deg": -2.67
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25258.183265612,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.9333,
+        "y_m": 0.0102,
+        "theta_deg": -2.67
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25258.275533627,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.9338,
+        "y_m": 0.0101,
+        "theta_deg": -2.36
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25258.341331137,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.9338,
+        "y_m": 0.0101,
+        "theta_deg": -2.36
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25258.399936536,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.9338,
+        "y_m": 0.0101,
+        "theta_deg": -2.36
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25258.463782313,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.9338,
+        "y_m": 0.0101,
+        "theta_deg": -2.36
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25258.522470894,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.9338,
+        "y_m": 0.0101,
+        "theta_deg": -2.36
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25258.579718706,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.934,
+        "y_m": 0.0101,
+        "theta_deg": -2.21
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25258.636446126,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.934,
+        "y_m": 0.0101,
+        "theta_deg": -2.21
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25258.694592942,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.934,
+        "y_m": 0.0101,
+        "theta_deg": -2.21
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25258.753507113,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.934,
+        "y_m": 0.0101,
+        "theta_deg": -2.21
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25258.832030797,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.9341,
+        "y_m": 0.0101,
+        "theta_deg": -2.19
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25258.902547246,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.9341,
+        "y_m": 0.0101,
+        "theta_deg": -2.19
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25258.96557734,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.9341,
+        "y_m": 0.0101,
+        "theta_deg": -2.19
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25259.026679517,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.9343,
+        "y_m": 0.0101,
+        "theta_deg": -2.03
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25259.084508623,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.9343,
+        "y_m": 0.0101,
+        "theta_deg": -2.03
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25259.141482515,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.9343,
+        "y_m": 0.0101,
+        "theta_deg": -2.03
+      },
+      "P_predito": null,
+      "P_estimado": null
+    },
+    {
+      "timestamp_monotonic_s": 25259.198413524,
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.9345,
+        "y_m": 0.0101,
+        "theta_deg": -1.88
+      },
+      "P_predito": null,
+      "P_estimado": null
+    }
+  ],
+  "convergencias_waypoints": [
+    {
+      "timestamp_monotonic_s": 25244.408587454,
+      "indice_waypoint": 1,
+      "alvo": {
+        "x_m": 0.5,
+        "y_m": 0.0,
+        "theta_deg": 0.0
+      },
+      "camera_ponto_vermelho": {
+        "timestamp_monotonic_s": 25243.999566649,
+        "x_m": 0.47280796878924425,
+        "y_m": -0.05858860511557717,
+        "theta_rad": -0.12910169418302372,
+        "passou_gate_ekf": null
+      },
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.431,
+        "y_m": 0.0144,
+        "theta_deg": -0.95
+      }
+    },
+    {
+      "timestamp_monotonic_s": 25259.201347653,
+      "indice_waypoint": 2,
+      "alvo": {
+        "x_m": 1.0,
+        "y_m": 0.0,
+        "theta_deg": 0.0
+      },
+      "camera_ponto_vermelho": {
+        "timestamp_monotonic_s": 25258.990365283,
+        "x_m": 0.9970661921442484,
+        "y_m": -0.14233414377080705,
+        "theta_rad": -0.27604011767252934,
+        "passou_gate_ekf": null
+      },
+      "ekf_predito": null,
+      "ekf_estimado": null,
+      "odometria": {
+        "x_m": 0.9345,
+        "y_m": 0.0101,
+        "theta_deg": -1.88
+      }
+    }
+  ]
+}
